@@ -80,3 +80,31 @@ export async function getSocialLinksCached() {
   cacheTag("content");
   return q.getSocialLinks(getDb());
 }
+
+export async function listSeriesCached(typeKey?: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("content");
+  return q.listSeries(getDb(), typeKey);
+}
+
+export async function getSeriesCached(slug: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("content");
+  return q.getSeries(getDb(), slug);
+}
+
+export async function getSeriesContextCached(itemId: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("content");
+  return q.getSeriesContext(getDb(), itemId);
+}
+
+export async function listStandaloneCached(typeKey: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("content");
+  return q.listStandalone(getDb(), typeKey);
+}

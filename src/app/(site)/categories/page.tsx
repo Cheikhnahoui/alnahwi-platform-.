@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadingState } from "@/components/LoadingState";
 import { PageContainer } from "@/components/PageContainer";
+import { PageHeader } from "@/components/PageHeader";
 import { listCategoryTreeCached } from "@/lib/content/public";
 
 export const metadata: Metadata = {
@@ -16,9 +17,8 @@ export const metadata: Metadata = {
 export default function CategoriesPage() {
   return (
     <PageContainer>
-      <h1 className="text-3xl font-bold">التصنيفات العلمية</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">اختر تصنيفًا لعرض المواد المنشورة فيه.</p>
-      <div className="mt-8">
+      <PageHeader title="التصنيفات العلمية" lead="اختر تصنيفًا لعرض المواد المنشورة فيه." />
+      <div>
         <Suspense fallback={<LoadingState />}>
           <CategoryList />
         </Suspense>
@@ -35,11 +35,14 @@ async function CategoryList() {
     return <EmptyState title="لا توجد تصنيفات تحتوي على مواد منشورة بعد" />;
   }
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {visible.map((c) => (
-        <li key={c.id} className="rounded-md border border-border p-5">
-          <h2 className="text-lg font-bold">
-            <Link href={`/categories/${encodeURIComponent(c.slug)}`} className="hover:text-accent">
+        <li key={c.id} className="rounded-2xl border border-line bg-[#fffdf8] p-6">
+          <h2 className="text-[1.125rem] font-bold text-ink">
+            <Link
+              href={`/categories/${encodeURIComponent(c.slug)}`}
+              className="hover:text-brand hover:underline"
+            >
               {c.name}
             </Link>
             <span className="ms-2 text-sm font-normal text-muted-foreground">({c.count})</span>
@@ -55,7 +58,7 @@ async function CategoryList() {
                   <li key={k.id}>
                     <Link
                       href={`/categories/${encodeURIComponent(k.slug)}`}
-                      className="rounded-full border border-border px-3 py-1 text-sm hover:border-accent hover:text-accent"
+                      className="inline-block rounded-full border border-line bg-white px-3 py-1 text-[13px] text-[#3b4a4a] hover:border-brand hover:text-brand"
                     >
                       {k.name} ({k.count})
                     </Link>

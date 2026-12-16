@@ -7,7 +7,8 @@ import { LoadingState } from "@/components/LoadingState";
 import { HomeHero } from "@/components/HomeHero";
 import { TypeTiles } from "@/components/TypeTiles";
 import { SectionHeading } from "@/components/SectionHeading";
-import { getHomeDataCached } from "@/lib/content/public";
+import { SeriesGrid } from "@/components/SeriesCard";
+import { getHomeDataCached, listSeriesCached } from "@/lib/content/public";
 import { formatDate } from "@/lib/format";
 
 const KIND_LABELS: Record<string, string> = {
@@ -69,7 +70,7 @@ export default function HomePage() {
 
 async function HomeSections() {
   await connection(); // keep the database out of `next build`
-  const d = await getHomeDataCached();
+  const [d, series] = await Promise.all([getHomeDataCached(), listSeriesCached()]);
 
   if (d.totalPublished === 0 && !d.aboutExcerpt && d.participations.length === 0) {
     return (
@@ -99,6 +100,17 @@ async function HomeSections() {
         <section className={section}>
           <SectionHeading title="أحدث المواد العلمية" href="/library" />
           <ContentGrid items={d.latest.slice(0, 4)} columns={4} />
+        </section>
+      )}
+
+      {series.length > 0 && (
+        <section className={section}>
+          <SectionHeading
+            title="سلاسل الدروس"
+            href="/library?type=audio"
+            linkLabel="كل الدروس الصوتية"
+          />
+          <SeriesGrid series={series} />
         </section>
       )}
 

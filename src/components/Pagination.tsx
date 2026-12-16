@@ -29,13 +29,13 @@ export function Pagination({
   const page = Math.min(filters.page, last);
   const href = (p: number) => `${basePath}${filtersToQuery({ ...filters, page: p })}`;
   const base =
-    "inline-flex h-10 min-w-10 items-center justify-center rounded-md border px-3 text-sm";
-  const idle = `${base} border-border hover:bg-muted`;
+    "inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-[14px]";
+  const idle = `${base} border-line bg-[#fffdf8] text-ink hover:border-brand`;
 
   return (
     <nav
       aria-label="ترقيم الصفحات"
-      className="mt-8 flex flex-wrap items-center justify-center gap-2"
+      className="mt-10 flex flex-wrap items-center justify-center gap-2"
     >
       {page > 1 ? (
         <Link href={href(page - 1)} rel="prev" className={`${idle} gap-1`}>
@@ -52,7 +52,7 @@ export function Pagination({
           <span
             key={n}
             aria-current="page"
-            className={`${base} border-accent bg-accent font-semibold text-accent-foreground`}
+            className={`${base} border-brand bg-brand font-semibold text-white`}
           >
             {n}
           </span>

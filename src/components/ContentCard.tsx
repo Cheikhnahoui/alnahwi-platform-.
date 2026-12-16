@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { Calendar, Clock, Feather, FileText, Play } from "lucide-react";
 import type { ContentListItem } from "@/lib/content/queries";
+import { displayDate } from "@/lib/content/series";
 import { formatDateNumeric, formatDurationWords, safeHttpUrl } from "@/lib/format";
 import { typeUi } from "./content-type-ui";
 
 const ACTION_ICON = { play: Play, file: FileText, feather: Feather } as const;
 
 export function ContentCard({ item }: { item: ContentListItem }) {
-  const date = formatDateNumeric(item.publishedAt);
+  // Recordings are dated by when they were given, never by the day they were added.
+  const date = formatDateNumeric(displayDate(item));
   const duration = formatDurationWords(item.durationSeconds);
   const thumb = safeHttpUrl(item.thumbnailUrl);
   const ui = typeUi(item.typeKey);
