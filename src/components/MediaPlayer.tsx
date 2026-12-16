@@ -38,14 +38,14 @@ export function MediaPlayer({
         className="aspect-video w-full rounded-md border border-border bg-black"
       >
         <source src={player.src} />
-        متصفحك لا يدعم تشغيل الفيديو. يمكنك فتح الملف من قسم «المصادر».
+        متصفحك لا يدعم تشغيل الفيديو.
       </video>
     );
   }
   return (
     <audio controls preload="metadata" className="w-full">
       <source src={player.src} />
-      متصفحك لا يدعم تشغيل الصوت. يمكنك فتح الملف من قسم «المصادر».
+      متصفحك لا يدعم تشغيل الصوت.
     </audio>
   );
 }
