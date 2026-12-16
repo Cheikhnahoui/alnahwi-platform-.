@@ -4,7 +4,7 @@ import { hasActiveFilters } from "@/lib/content/params";
 import type { CategorySummary } from "@/lib/content/queries";
 
 const selectClass =
-  "w-full rounded-md border border-border bg-background px-3 py-2.5 outline-none focus:border-accent";
+  "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-[15px] outline-none transition-colors focus:border-brand";
 
 /** GET form with search + filters + sort. `categories` omitted = no category filter. */
 export function FilterPanel({
@@ -27,7 +27,7 @@ export function FilterPanel({
       action={action}
       method="get"
       role="search"
-      className="space-y-4 rounded-md border border-border p-4"
+      className="space-y-4 rounded-2xl border border-line bg-[#fffdf8] p-5"
     >
       <div>
         <label htmlFor="f-q" className="mb-1 block text-sm font-semibold">
@@ -90,12 +90,12 @@ export function FilterPanel({
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="rounded-md bg-accent px-5 py-2.5 font-semibold text-accent-foreground hover:opacity-90"
+          className="rounded-full bg-brand px-6 py-2.5 text-[14px] font-semibold text-white hover:opacity-90"
         >
           تطبيق
         </button>
         {hasActiveFilters(filters) && (
-          <Link href={action} className="text-sm text-accent underline underline-offset-4">
+          <Link href={action} className="text-[14px] text-brand underline-offset-4 hover:underline">
             إزالة الفلاتر
           </Link>
         )}

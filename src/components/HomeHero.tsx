@@ -30,7 +30,7 @@ export function HomeHero() {
             <br />
             ويُنتفعُ به بالنشر
           </h1>
-          <p className="mt-1.5 max-w-[340px] text-[14px] leading-[22px] text-[#3b4a4a]">
+          <p className="mt-2 max-w-[360px] text-[15px] leading-[1.75] text-[#3b4a4a]">
             منصة تجمع المواد العلمية المتاحة للشيخ عبد الرحمن النحوي، وتنظمها لتيسير الوصول إليها مع
             العناية بالمصادر وحقوق النشر.
           </p>
@@ -38,7 +38,7 @@ export function HomeHero() {
             action="/library"
             method="get"
             role="search"
-            className="mt-3.5 flex h-9 w-full max-w-[371px] items-center"
+            className="mt-4 flex h-10 w-full max-w-[371px] items-center"
           >
             <label htmlFor="hero-search" className="sr-only">
               ابحث في جميع المواد العلمية
@@ -51,12 +51,12 @@ export function HomeHero() {
                 type="search"
                 maxLength={100}
                 placeholder="ابحث في جميع المواد العلمية..."
-                className="min-w-0 flex-1 bg-transparent text-[11px] outline-none placeholder:text-[#8a8a85]"
+                className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-[#7a7a75]"
               />
             </div>
             <button
               type="submit"
-              className="relative z-10 -ms-5 inline-flex h-full w-[82px] shrink-0 items-center justify-center gap-2 rounded-full bg-brand text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
+              className="relative z-10 -ms-5 inline-flex h-full w-[86px] shrink-0 items-center justify-center gap-2 rounded-full bg-brand text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
             >
               <Search aria-hidden size={14} />
               بحث

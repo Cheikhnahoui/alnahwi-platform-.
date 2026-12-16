@@ -21,23 +21,21 @@ export function TypeTiles() {
           <li key={t.type} className="flex">
             <Link
               href={`/library?type=${t.type}`}
-              className="relative flex min-h-[104px] w-full flex-col rounded-lg border border-line bg-[#faf9f5] px-[15px] pb-3 pt-[13px] shadow-card transition-colors hover:border-brand/40"
+              className="group relative flex min-h-[112px] w-full flex-col rounded-xl border border-line bg-[#fffdf8] px-4 pb-4 pt-4 transition-colors hover:border-gold/50 hover:bg-white"
             >
               <span
                 aria-hidden
-                className="flex h-[34px] w-[36px] items-center justify-center rounded-lg"
+                className="flex h-9 w-9 items-center justify-center rounded-lg"
                 style={{ background: ui.tile.bg, color: ui.tile.fg }}
               >
                 <ui.Icon size={19} strokeWidth={1.7} />
               </span>
-              <span className="mt-[7px] text-[13px] font-bold leading-tight text-ink">
-                {t.title}
-              </span>
-              <span className="mt-1 text-[10.5px] leading-tight text-[#7a7a75]">{t.subtitle}</span>
+              <span className="mt-2.5 text-[15px] font-bold leading-tight text-ink">{t.title}</span>
+              <span className="mt-1 text-[12.5px] leading-snug text-[#5f6b66]">{t.subtitle}</span>
               <ChevronLeft
                 aria-hidden
                 size={14}
-                className="absolute end-3 top-1/2 -translate-y-1/2 text-[#6b6b66]"
+                className="absolute end-3 top-1/2 -translate-y-1/2 text-[#8a8a85] transition-transform group-hover:-translate-x-0.5 group-hover:text-brand"
               />
             </Link>
           </li>

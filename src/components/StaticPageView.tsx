@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { EmptyState } from "@/components/EmptyState";
 import { PageContainer } from "@/components/PageContainer";
+import { PageHeader } from "@/components/PageHeader";
 import { getPublishedPageCached } from "@/lib/content/public";
 import { formatDate, toParagraphs } from "@/lib/format";
 
@@ -27,7 +28,7 @@ export async function StaticPageView({
   if (!page) {
     return (
       <PageContainer narrow>
-        <h1 className="mb-6 text-3xl font-bold">{fallbackTitle}</h1>
+        <PageHeader title={fallbackTitle} />
         <EmptyState
           title="هذه الصفحة غير متاحة حاليًا"
           description="لم يُنشر محتواها بعد. سيظهر هنا بعد مراجعته واعتماده."
@@ -39,9 +40,8 @@ export async function StaticPageView({
   return (
     <PageContainer narrow>
       <article>
-        <h1 className="text-3xl font-bold">{page.title}</h1>
-        {updated && <p className="mt-1 text-sm text-muted-foreground">آخر تحديث: {updated}</p>}
-        <div className="mt-6 max-w-[68ch] space-y-4 text-[1.0625rem]">
+        <PageHeader title={page.title} lead={updated ? `آخر تحديث: ${updated}` : null} />
+        <div className="max-w-[68ch] space-y-5 text-[1.0625rem] leading-[2.05] text-[#2b3a37]">
           {toParagraphs(page.body).map((p, i) => (
             <p key={i} className="whitespace-pre-line">
               {p}

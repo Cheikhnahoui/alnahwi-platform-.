@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { FilterPanel } from "@/components/FilterPanel";
 import { LoadingState } from "@/components/LoadingState";
 import { PageContainer } from "@/components/PageContainer";
+import { PageHeader } from "@/components/PageHeader";
 import { ResultsView } from "@/components/ResultsView";
 import { hasActiveFilters, parseListFilters, type RawSearchParams } from "@/lib/content/params";
 import {
@@ -59,34 +60,24 @@ async function CategoryBody({ params, searchParams }: Props) {
 
   return (
     <>
-      <nav aria-label="مسار التنقل" className="mb-6 text-sm text-muted-foreground">
-        <Link href="/categories" className="underline underline-offset-4 hover:text-foreground">
-          التصنيفات
-        </Link>
-        {parent && (
-          <>
-            <span aria-hidden> › </span>
-            <Link
-              href={`/categories/${encodeURIComponent(parent.slug)}`}
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              {parent.name}
-            </Link>
-          </>
-        )}
-      </nav>
-      <h1 className="text-3xl font-bold">{category.name}</h1>
-      {category.description && (
-        <p className="mt-2 max-w-2xl text-muted-foreground">{category.description}</p>
-      )}
-
+      <PageHeader
+        title={category.name}
+        lead={category.description}
+        crumbs={[
+          { href: "/categories", label: "التصنيفات" },
+          ...(parent
+            ? [{ href: `/categories/${encodeURIComponent(parent.slug)}`, label: parent.name }]
+            : []),
+          { label: category.name },
+        ]}
+      />
       {children.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label="التصنيفات الفرعية">
+        <ul className="-mt-4 mb-8 flex flex-wrap gap-2" aria-label="التصنيفات الفرعية">
           {children.map((c) => (
             <li key={c.id}>
               <Link
                 href={`/categories/${encodeURIComponent(c.slug)}`}
-                className="rounded-full border border-border px-3 py-1 text-sm hover:border-accent hover:text-accent"
+                className="inline-block rounded-full border border-line bg-white px-3 py-1 text-[13px] text-[#3b4a4a] hover:border-brand hover:text-brand"
               >
                 {c.name} ({c.count})
               </Link>
@@ -95,7 +86,7 @@ async function CategoryBody({ params, searchParams }: Props) {
         </ul>
       )}
 
-      <div className="mt-8 space-y-8">
+      <div className="space-y-8">
         <FilterPanel action={basePath} filters={filters} types={types} />
         <ResultsView basePath={basePath} filters={filters} result={result} />
       </div>

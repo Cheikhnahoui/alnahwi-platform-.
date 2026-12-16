@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ContentDetailView } from "@/components/ContentDetailView";
 import { LoadingState } from "@/components/LoadingState";
 import { PageContainer } from "@/components/PageContainer";
-import { getContentBySlugCached } from "@/lib/content/public";
+import { getContentBySlugCached, getSeriesContextCached } from "@/lib/content/public";
 import { safeDecode } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,9 +41,10 @@ async function ItemView({ params }: Props) {
   const slug = safeDecode((await params).slug);
   const item = await getContentBySlugCached(slug);
   if (!item) notFound();
+  const series = await getSeriesContextCached(item.id);
   return (
     <PageContainer narrow>
-      <ContentDetailView item={item} />
+      <ContentDetailView item={item} series={series} />
     </PageContainer>
   );
 }

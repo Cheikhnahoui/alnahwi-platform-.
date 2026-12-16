@@ -47,7 +47,7 @@ export function ResultsView({
   }
   return (
     <>
-      <p className="mb-4 text-sm text-muted-foreground" aria-live="polite">
+      <p className="mb-4 text-[14px] text-[#5f6b66]" aria-live="polite">
         {countLabel(total)}
         {filters.q && <> مطابقة لـ «{filters.q}»</>}
       </p>

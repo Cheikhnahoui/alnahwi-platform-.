@@ -1,6 +1,16 @@
 import Link from "next/link";
-import { Calendar, Clock, ExternalLink, User } from "lucide-react";
-import type { ContentDetail } from "@/lib/content/queries";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Clock,
+  ExternalLink,
+  ListOrdered,
+  User,
+} from "lucide-react";
+import type { ContentDetail, SeriesContext } from "@/lib/content/queries";
+import { displayDate } from "@/lib/content/series";
+import { PageHeader } from "@/components/PageHeader";
 import { ContentGrid } from "@/components/ContentGrid";
 import { MediaPlayer } from "@/components/MediaPlayer";
 import { resolvePlayer } from "@/lib/media";
@@ -14,9 +24,16 @@ import {
 } from "@/lib/format";
 
 /** One item exactly as visitors see it. Shared by the public page and the admin preview. */
-export function ContentDetailView({ item }: { item: ContentDetail }) {
-  const published = formatDate(item.publishedAt);
+export function ContentDetailView({
+  item,
+  series = null,
+}: {
+  item: ContentDetail;
+  series?: SeriesContext | null;
+}) {
+  // A recording is dated by its delivery; the day it was added to the site is not shown for it.
   const recorded = formatDate(item.recordedAt);
+  const published = item.recordedAt ? null : formatDate(displayDate(item));
   const duration = formatDuration(item.durationSeconds);
   const thumb = safeHttpUrl(item.thumbnailUrl);
   const downloadAllowed =
@@ -31,49 +48,64 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
     .sort((a, b) => Number(b.src.isPrimary) - Number(a.src.isPrimary));
   const hasVideo = players.some((p) => p.player.type !== "audio");
   const chip =
-    "rounded-full border border-border px-3 py-1 text-sm hover:border-accent hover:text-accent";
+    "inline-block rounded-full border border-line bg-[#fffdf8] px-3 py-1 text-[13px] text-[#3b4a4a] transition-colors hover:border-brand hover:text-brand";
+  const seriesHref = series ? `/series/${encodeURIComponent(series.slug)}` : null;
+  const lessonHref = (slug: string) => `/library/${encodeURIComponent(slug)}`;
 
   return (
     <>
-      <nav aria-label="مسار التنقل" className="mb-6 text-sm text-muted-foreground">
-        <Link href="/library" className="underline underline-offset-4 hover:text-foreground">
-          المكتبة
-        </Link>
-        <span aria-hidden> › </span>
-        <span>{item.typeName}</span>
-      </nav>
-
       <article>
-        <p className="font-semibold text-accent">{item.typeName}</p>
-        <h1 className="mt-1 text-3xl font-bold leading-snug sm:text-4xl sm:leading-snug">
-          {item.title}
-        </h1>
-
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          {item.speakerName && (
-            <li className="flex items-center gap-1.5">
-              <User aria-hidden size={16} /> {item.speakerName}
-            </li>
+        <PageHeader
+          title={item.title}
+          eyebrow={item.typeName}
+          crumbs={[
+            { href: "/library", label: "المكتبة" },
+            { href: `/library?type=${item.typeKey}`, label: item.typeName },
+            ...(series && seriesHref ? [{ href: seriesHref, label: series.name }] : []),
+          ]}
+        >
+          {series && seriesHref && (
+            <p className="mt-4 flex items-center gap-2 text-[14px] text-[#3b4a4a]">
+              <ListOrdered aria-hidden size={16} className="text-gold" />
+              الدرس {series.number} من {series.count} في سلسلة{" "}
+              <Link
+                href={seriesHref}
+                className="font-semibold text-brand underline-offset-4 hover:underline"
+              >
+                {series.name}
+              </Link>
+            </p>
           )}
-          {published && (
-            <li className="flex items-center gap-1.5">
-              <Calendar aria-hidden size={16} /> تاريخ النشر: {published}
-            </li>
-          )}
-          {recorded && (
-            <li className="flex items-center gap-1.5">
-              <Calendar aria-hidden size={16} /> تاريخ الإلقاء: {recorded}
-            </li>
-          )}
-          {duration && (
-            <li className="flex items-center gap-1.5">
-              <Clock aria-hidden size={16} /> المدة: <span className="ltr-isolate">{duration}</span>
-            </li>
-          )}
-        </ul>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-[#5f6b66]">
+            {item.speakerName && (
+              <li className="flex items-center gap-1.5">
+                <User aria-hidden size={16} /> {item.speakerName}
+              </li>
+            )}
+            {published && (
+              <li className="flex items-center gap-1.5">
+                <Calendar aria-hidden size={16} /> تاريخ النشر: {published}
+              </li>
+            )}
+            {recorded && (
+              <li className="flex items-center gap-1.5">
+                <Calendar aria-hidden size={16} /> تاريخ الإلقاء: {recorded}
+              </li>
+            )}
+            {duration && (
+              <li className="flex items-center gap-1.5">
+                <Clock aria-hidden size={16} /> المدة:{" "}
+                <span className="ltr-isolate">{duration}</span>
+              </li>
+            )}
+          </ul>
+        </PageHeader>
 
         {players.length > 0 && (
-          <section className="mt-6 space-y-4" aria-label="المشغّل">
+          <section
+            className="-mt-4 space-y-4 rounded-2xl border border-line bg-[#fffdf8] p-4 sm:p-5"
+            aria-label="المشغّل"
+          >
             {players.map(({ src, player }) => (
               <figure key={src.id}>
                 <MediaPlayer player={player} title={src.sourceName ?? item.title} poster={thumb} />
@@ -87,6 +119,39 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
           </section>
         )}
 
+        {series && (series.prev || series.next) && (
+          <nav aria-label="التنقل بين دروس السلسلة" className="mt-4 grid grid-cols-2 gap-3">
+            {series.prev ? (
+              <Link
+                href={lessonHref(series.prev.slug)}
+                className="flex items-center gap-2 rounded-xl border border-line bg-[#fffdf8] px-4 py-3 text-[14px] text-ink transition-colors hover:border-brand"
+              >
+                <ArrowRight aria-hidden size={16} className="text-gold" />
+                <span>
+                  <span className="block text-[12px] text-[#5f6b66]">الدرس السابق</span>
+                  <span className="font-semibold">الدرس {series.prev.number}</span>
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {series.next ? (
+              <Link
+                href={lessonHref(series.next.slug)}
+                className="flex items-center justify-end gap-2 rounded-xl border border-line bg-[#fffdf8] px-4 py-3 text-end text-[14px] text-ink transition-colors hover:border-brand"
+              >
+                <span>
+                  <span className="block text-[12px] text-[#5f6b66]">الدرس التالي</span>
+                  <span className="font-semibold">الدرس {series.next.number}</span>
+                </span>
+                <ArrowLeft aria-hidden size={16} className="text-gold" />
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )}
+
         {thumb && !hasVideo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -96,8 +161,10 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
           />
         )}
 
-        {item.summary && <p className="mt-6 text-lg font-medium">{item.summary}</p>}
-        <div className="mt-4 max-w-[68ch] space-y-4 text-[1.0625rem]">
+        {item.summary && (
+          <p className="mt-8 text-[1.125rem] font-medium leading-[1.9] text-ink">{item.summary}</p>
+        )}
+        <div className="mt-6 max-w-[68ch] space-y-4 text-[1.0625rem] leading-[2] text-[#2b3a37]">
           {toParagraphs(item.description).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -105,10 +172,10 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
 
         {item.sources.length > 0 && (
           <section className="mt-10" aria-labelledby="h-sources">
-            <h2 id="h-sources" className="mb-3 text-xl font-bold">
+            <h2 id="h-sources" className="mb-3 text-[1.125rem] font-bold text-ink">
               المصادر
             </h2>
-            <ul className="divide-y divide-border rounded-md border border-border">
+            <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-[#fffdf8]">
               {item.sources.map((src) => {
                 const url = safeHttpUrl(src.url);
                 if (!url) return null;
@@ -130,7 +197,7 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-accent underline underline-offset-4"
+                        className="inline-flex items-center gap-1 font-semibold text-brand hover:underline hover:underline-offset-4"
                       >
                         {src.isDownloadable && downloadAllowed ? "فتح / تحميل" : "فتح المصدر"}
                         <ExternalLink aria-hidden size={14} />
@@ -143,8 +210,11 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
           </section>
         )}
 
-        <section className="mt-8 rounded-md bg-muted p-4 text-sm" aria-labelledby="h-rights">
-          <h2 id="h-rights" className="mb-1 font-bold">
+        <section
+          className="mt-8 rounded-xl border border-line bg-[#f4f1e8] p-4 text-[14px] leading-[1.9] text-[#3b4a4a]"
+          aria-labelledby="h-rights"
+        >
+          <h2 id="h-rights" className="mb-1 font-bold text-ink">
             الحقوق والإذن
           </h2>
           <p>
@@ -161,7 +231,7 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
           <section className="mt-8 space-y-4">
             {item.categories.length > 0 && (
               <div>
-                <h2 className="mb-2 font-bold">التصنيفات</h2>
+                <h2 className="mb-2 text-[15px] font-bold text-ink">التصنيفات</h2>
                 <ul className="flex flex-wrap gap-2">
                   {item.categories.map((c) => (
                     <li key={c.slug}>
@@ -175,7 +245,7 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
             )}
             {item.tags.length > 0 && (
               <div>
-                <h2 className="mb-2 font-bold">الوسوم</h2>
+                <h2 className="mb-2 text-[15px] font-bold text-ink">الوسوم</h2>
                 <ul className="flex flex-wrap gap-2">
                   {item.tags.map((t) => (
                     <li key={t.slug}>
@@ -193,7 +263,7 @@ export function ContentDetailView({ item }: { item: ContentDetail }) {
 
       {item.related.length > 0 && (
         <section className="mt-12" aria-labelledby="h-related">
-          <h2 id="h-related" className="mb-4 text-2xl font-bold">
+          <h2 id="h-related" className="mb-4 text-[1.375rem] font-bold text-ink">
             مواد ذات صلة
           </h2>
           <ContentGrid items={item.related} />

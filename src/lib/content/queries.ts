@@ -13,6 +13,7 @@ import {
   eq,
   exists,
   inArray,
+  notInArray,
   or,
   sql,
   type SQL,
@@ -20,7 +21,8 @@ import {
 import * as s from "@/lib/db/schema";
 import type { AnyDb } from "@/lib/db/types";
 import { safeHttpUrl } from "@/lib/format";
-import { youtubeThumbnail } from "@/lib/media";
+import { resolvePlayer, youtubeThumbnail } from "@/lib/media";
+import { lessonNumberIn, MIN_SERIES_LESSONS, SERIES_INFO } from "./series";
 import { normalizeArabic } from "@/lib/search/arabic";
 
 export const PAGE_SIZE = 12;
@@ -549,4 +551,185 @@ export async function listPublishedWithText(db: AnyDb, typeKey: string): Promise
     .innerJoin(s.contentTypes, eq(s.contentTypes.id, s.contentItems.contentTypeId))
     .where(and(isPublic(), eq(s.contentTypes.key, typeKey)))
     .orderBy(sql`${s.contentItems.publishedAt} desc nulls last`, desc(s.contentItems.id));
+}
+
+/* ───────────── Lesson series (a tag + "<tag> — الدرس N" titles, see series.ts) ───────────── */
+
+export type SeriesSummary = {
+  slug: string;
+  name: string;
+  subject: string | null;
+  intro: string | null;
+  count: number;
+  firstDate: Date | null;
+  lastDate: Date | null;
+  /** Sum of the lessons' durations, only when every lesson has one. */
+  totalSeconds: number | null;
+  typeKey: string;
+  typeName: string;
+};
+
+export type SeriesLesson = {
+  id: string;
+  slug: string;
+  title: string;
+  number: number;
+  recordedAt: Date | null;
+  durationSeconds: number | null;
+};
+
+type SeriesGroup = {
+  slug: string;
+  name: string;
+  lessons: (SeriesLesson & { typeKey: string; typeName: string })[];
+};
+
+async function seriesGroups(db: AnyDb): Promise<SeriesGroup[]> {
+  const rows = await db
+    .select({
+      tagSlug: s.tags.slug,
+      tagName: s.tags.name,
+      id: s.contentItems.id,
+      slug: s.contentItems.slug,
+      title: s.contentItems.title,
+      recordedAt: s.contentItems.recordedAt,
+      durationSeconds: s.contentItems.durationSeconds,
+      typeKey: s.contentTypes.key,
+      typeName: s.contentTypes.name,
+    })
+    .from(s.contentTags)
+    .innerJoin(s.tags, eq(s.tags.id, s.contentTags.tagId))
+    .innerJoin(s.contentItems, eq(s.contentItems.id, s.contentTags.contentItemId))
+    .innerJoin(s.contentTypes, eq(s.contentTypes.id, s.contentItems.contentTypeId))
+    .where(isPublic());
+  const groups = new Map<string, SeriesGroup>();
+  for (const r of rows) {
+    const number = lessonNumberIn(r.title, r.tagName);
+    if (number === null) continue;
+    const g = groups.get(r.tagSlug) ?? { slug: r.tagSlug, name: r.tagName, lessons: [] };
+    g.lessons.push({ ...r, number });
+    groups.set(r.tagSlug, g);
+  }
+  return [...groups.values()]
+    .filter((g) => g.lessons.length >= MIN_SERIES_LESSONS)
+    .map((g) => ({
+      ...g,
+      lessons: g.lessons.sort((a, b) => a.number - b.number || a.title.localeCompare(b.title)),
+    }));
+}
+
+function summarize(g: SeriesGroup): SeriesSummary {
+  const info = SERIES_INFO[g.slug];
+  const dates = g.lessons.flatMap((l) => (l.recordedAt ? [l.recordedAt.getTime()] : []));
+  const allTimed = g.lessons.every((l) => l.durationSeconds);
+  return {
+    slug: g.slug,
+    name: g.name,
+    subject: info?.subject ?? null,
+    intro: info?.intro ?? null,
+    count: g.lessons.length,
+    firstDate: dates.length ? new Date(Math.min(...dates)) : null,
+    lastDate: dates.length ? new Date(Math.max(...dates)) : null,
+    totalSeconds: allTimed ? g.lessons.reduce((n, l) => n + (l.durationSeconds ?? 0), 0) : null,
+    typeKey: g.lessons[0].typeKey,
+    typeName: g.lessons[0].typeName,
+  };
+}
+
+const seriesOrder = (a: SeriesSummary, b: SeriesSummary) =>
+  (SERIES_INFO[a.slug]?.order ?? 99) - (SERIES_INFO[b.slug]?.order ?? 99) ||
+  a.name.localeCompare(b.name, "ar");
+
+/** Every series, optionally only those whose lessons are of one content type. */
+export async function listSeries(db: AnyDb, typeKey?: string): Promise<SeriesSummary[]> {
+  return (await seriesGroups(db))
+    .map(summarize)
+    .filter((x) => !typeKey || x.typeKey === typeKey)
+    .sort(seriesOrder);
+}
+
+export type SeriesPlaylistLesson = SeriesLesson & { audioUrl: string | null };
+
+/** One series with its lessons in order, each with the address of its playable audio. */
+export async function getSeries(
+  db: AnyDb,
+  slug: string,
+): Promise<{ series: SeriesSummary; lessons: SeriesPlaylistLesson[] } | null> {
+  const g = (await seriesGroups(db)).find((x) => x.slug === slug);
+  if (!g) return null;
+  const sources = await db
+    .select({
+      itemId: s.contentSources.contentItemId,
+      url: s.contentSources.url,
+      kind: s.contentSources.kind,
+    })
+    .from(s.contentSources)
+    .where(
+      inArray(
+        s.contentSources.contentItemId,
+        g.lessons.map((l) => l.id),
+      ),
+    )
+    .orderBy(desc(s.contentSources.isPrimary), asc(s.contentSources.sortOrder));
+  const audio = new Map<string, string>();
+  for (const src of sources) {
+    if (audio.has(src.itemId)) continue;
+    const p = resolvePlayer(src.url, src.kind);
+    if (p?.type === "audio") audio.set(src.itemId, p.src);
+  }
+  return {
+    series: summarize(g),
+    lessons: g.lessons.map((l) => ({
+      id: l.id,
+      slug: l.slug,
+      title: l.title,
+      number: l.number,
+      recordedAt: l.recordedAt,
+      durationSeconds: l.durationSeconds,
+      audioUrl: audio.get(l.id) ?? null,
+    })),
+  };
+}
+
+export type SeriesContext = {
+  slug: string;
+  name: string;
+  count: number;
+  number: number;
+  prev: { slug: string; number: number } | null;
+  next: { slug: string; number: number } | null;
+};
+
+/** The series an item belongs to, with its neighbours, or null. */
+export async function getSeriesContext(db: AnyDb, itemId: string): Promise<SeriesContext | null> {
+  for (const g of await seriesGroups(db)) {
+    const i = g.lessons.findIndex((l) => l.id === itemId);
+    if (i === -1) continue;
+    const at = (j: number) =>
+      g.lessons[j] ? { slug: g.lessons[j].slug, number: g.lessons[j].number } : null;
+    return {
+      slug: g.slug,
+      name: g.name,
+      count: g.lessons.length,
+      number: g.lessons[i].number,
+      prev: at(i - 1),
+      next: at(i + 1),
+    };
+  }
+  return null;
+}
+
+/** Published items of one type that are not part of any series (e.g. a one-off recording). */
+export async function listStandalone(db: AnyDb, typeKey: string): Promise<ContentListItem[]> {
+  const inSeries = (await seriesGroups(db)).flatMap((g) => g.lessons.map((l) => l.id));
+  const where: SQL[] = [isPublic(), eq(s.contentTypes.key, typeKey)];
+  if (inSeries.length) where.push(notInArray(s.contentItems.id, inSeries));
+  const rows = await db
+    .select(listColumns)
+    .from(s.contentItems)
+    .innerJoin(s.contentTypes, eq(s.contentTypes.id, s.contentItems.contentTypeId))
+    .where(and(...where))
+    .orderBy(desc(s.contentItems.publishedAt), desc(s.contentItems.id))
+    .limit(48);
+  return withVideoThumbnails(db, rows);
 }
