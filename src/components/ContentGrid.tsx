@@ -14,7 +14,7 @@ export function ContentGrid({
   columns?: keyof typeof COLUMNS;
 }) {
   return (
-    <ul className={`grid gap-5 ${COLUMNS[columns]}`}>
+    <ul className={`grid gap-[15px] ${COLUMNS[columns]}`}>
       {items.map((item) => (
         <li key={item.id} className="flex">
           <ContentCard item={item} />

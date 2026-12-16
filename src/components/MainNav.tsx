@@ -33,20 +33,20 @@ export function MainNav({ items }: { items: readonly Item[] }) {
   };
 
   const linkClass = (href: string) =>
-    `relative flex items-center text-[14px] font-semibold transition-colors ${
+    `relative flex items-center text-[12px] font-semibold transition-colors ${
       isActive(href) ? "text-ink" : "text-[#26413b] hover:text-ink"
     }`;
   const underline =
-    "after:absolute after:inset-x-0 after:bottom-[12px] after:h-[2px] after:bg-gold after:content-['']";
+    "after:absolute after:inset-x-0 after:bottom-[10px] after:h-[2px] after:bg-[#958168] after:content-['']";
 
   return (
     <div className="flex flex-1 items-center justify-center">
-      <nav aria-label="التنقل الرئيسي" className="hidden items-stretch gap-7 lg:flex">
+      <nav aria-label="التنقل الرئيسي" className="hidden items-stretch gap-[30px] lg:flex">
         {items.map((i) => (
           <Link
             key={i.href}
             href={i.href}
-            className={`${linkClass(i.href)} h-[64px] ${isActive(i.href) ? underline : ""}`}
+            className={`${linkClass(i.href)} h-[59px] ${isActive(i.href) ? underline : ""}`}
             aria-current={isActive(i.href) ? "page" : undefined}
           >
             {i.label}

@@ -38,7 +38,7 @@ export function SiteFooter({
   ].filter((s) => s.href);
 
   return (
-    <footer className="relative mt-16 overflow-hidden bg-footer text-white">
+    <footer className="relative mt-4 overflow-hidden bg-footer text-white">
       {/* Corner ornaments (decorative) */}
       <div
         aria-hidden
@@ -48,27 +48,25 @@ export function SiteFooter({
         aria-hidden
         className="pattern-lattice absolute inset-y-0 end-0 hidden w-[110px] opacity-25 [mask-image:linear-gradient(to_right,#000,transparent)] md:block"
       />
-      <div className="relative mx-auto grid max-w-[1104px] items-center gap-6 px-4 py-8 md:grid-cols-[1fr_auto_1fr]">
+      <div className="relative mx-auto grid min-h-[106px] max-w-[1104px] items-center gap-5 px-4 pb-5 pt-[17px] md:grid-cols-[1fr_auto_1fr]">
         <div className="justify-self-start">
           <div className="flex items-center gap-2.5">
             {/* The logo has dark lettering, so on the dark green footer it sits on a light badge. */}
             <span className="flex shrink-0 rounded-xl bg-[#f8f7f2] p-1">
               <BrandLogo className="h-14" />
             </span>
-            <p className="leading-none">
-              <span className="block text-[12px] text-white/80">الموقع الرسمي للدكتور الشيخ</span>
-              <span className="mt-1 block font-calligraphy text-[20px] leading-[1.6]">
-                عبد الرحمن النحوي
-              </span>
+            <p className="leading-tight">
+              <span className="block text-[11px] text-white/85">الموقع الرسمي للدكتور الشيخ</span>
+              <span className="block text-[14px] font-bold">عبد الرحمن النحوي</span>
             </p>
           </div>
-          <p className="mt-3 text-[12px] text-white/75">
-            {year ? <>© {year} · </> : null}جميع الحقوق محفوظة
+          <p className="mt-2 text-[10px] text-white/80">
+            جميع الحقوق محفوظة {year ? <>© {year} · </> : null}الموقع الرسمي للدكتور الشيخ عبد الرحمن النحوي
           </p>
         </div>
 
         <nav aria-label="روابط الموقع" className="justify-self-center">
-          <ul className="flex flex-wrap items-center justify-center gap-y-2 text-[13px]">
+          <ul className="flex flex-wrap items-center justify-center gap-y-1 text-[11px]">
             {[
               ...FOOTER_LINKS,
               ...policies.map((p) => ({ href: POLICY_ROUTES[p.key], label: p.title })),
@@ -94,7 +92,7 @@ export function SiteFooter({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:border-white hover:bg-white/10"
+                  className="flex h-6 w-6 items-center justify-center rounded-full border border-white/60 text-white hover:bg-white/10"
                 >
                   {s.icon}
                 </a>

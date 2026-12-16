@@ -51,7 +51,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
       />
       <HomeHero />
-      <section aria-label="أنواع المواد" className="mx-auto w-full max-w-[1104px] px-4 pt-10">
+      <section aria-label="أنواع المواد" className="mx-auto w-full max-w-[1104px] px-4 pt-[34px]">
         <TypeTiles />
       </section>
 
@@ -83,10 +83,7 @@ async function HomeSections() {
     );
   }
 
-  // Do not repeat in "المحاضرات والدروس" what "أحدث المواد" already shows.
-  const shown = new Set(d.latest.slice(0, 4).map((i) => i.id));
-  const lectures = d.lectures.filter((i) => !shown.has(i.id));
-  const section = "mx-auto w-full max-w-[1104px] px-4 pt-14";
+  const section = "mx-auto w-full max-w-[1104px] px-4 pt-[27px]";
   return (
     <div className="pb-4">
       {d.aboutExcerpt && (
@@ -95,9 +92,14 @@ async function HomeSections() {
           <h2 id="h-about" className="sr-only">
             عن الشيخ
           </h2>
-          <p className="max-w-[68ch] whitespace-pre-line text-[1.0625rem] leading-[2] text-[#2b3a37]">
-            {d.aboutExcerpt}
-          </p>
+          <p className="max-w-[68ch] whitespace-pre-line text-[1.0625rem]">{d.aboutExcerpt}</p>
+        </section>
+      )}
+
+      {d.latest.length > 0 && (
+        <section className={section}>
+          <SectionHeading title="أحدث المواد العلمية" href="/library" />
+          <ContentGrid items={d.latest.slice(0, 4)} columns={4} />
         </section>
       )}
 
@@ -112,13 +114,6 @@ async function HomeSections() {
         </section>
       )}
 
-      {d.latest.length > 0 && (
-        <section className={section}>
-          <SectionHeading title="أحدث المواد العلمية" href="/library" />
-          <ContentGrid items={d.latest.slice(0, 4)} columns={4} />
-        </section>
-      )}
-
       {d.featured.length > 0 && (
         <section className={section}>
           <SectionHeading title="مواد مختارة" />
@@ -126,10 +121,10 @@ async function HomeSections() {
         </section>
       )}
 
-      {lectures.length > 0 && (
+      {d.lectures.length > 0 && (
         <section className={section}>
           <SectionHeading title="المحاضرات والدروس" href="/library?type=lecture" />
-          <ContentGrid items={lectures} columns={4} />
+          <ContentGrid items={d.lectures} columns={4} />
         </section>
       )}
 
@@ -148,7 +143,7 @@ async function HomeSections() {
               <li key={c.id}>
                 <Link
                   href={`/categories/${encodeURIComponent(c.slug)}`}
-                  className="flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-[#fffdf8] px-4 py-3.5 transition-colors hover:border-brand"
+                  className="flex h-full items-center justify-between gap-3 rounded-md border border-border px-4 py-3 transition-colors hover:border-accent"
                 >
                   <span className="font-semibold">{c.name}</span>
                   <span className="text-sm text-muted-foreground">{c.count}</span>
@@ -162,7 +157,7 @@ async function HomeSections() {
       {d.participations.length > 0 && (
         <section className={section}>
           <SectionHeading title="المشاركات العلمية" />
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-[#fffdf8]">
+          <ul className="divide-y divide-border rounded-md border border-border">
             {d.participations.map((p) => (
               <li
                 key={p.id}
@@ -184,7 +179,7 @@ async function HomeSections() {
         <section className={`${section} text-center`}>
           <Link
             href="/library"
-            className="inline-block rounded-full bg-brand px-8 py-3 text-[1.0625rem] font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-block rounded-md bg-brand px-8 py-3 text-lg font-semibold text-white hover:opacity-90"
           >
             تصفّح المكتبة كاملة ({d.totalPublished})
           </Link>
