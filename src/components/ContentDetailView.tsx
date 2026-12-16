@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Calendar,
   Clock,
-  ExternalLink,
   ListOrdered,
   User,
 } from "lucide-react";
@@ -17,7 +16,6 @@ import { resolvePlayer } from "@/lib/media";
 import {
   formatDate,
   formatDuration,
-  PERMISSION_LABELS,
   safeHttpUrl,
   SOURCE_KIND_LABELS,
   toParagraphs,
@@ -36,10 +34,8 @@ export function ContentDetailView({
   const published = item.recordedAt ? null : formatDate(displayDate(item));
   const duration = formatDuration(item.durationSeconds);
   const thumb = safeHttpUrl(item.thumbnailUrl);
-  const downloadAllowed =
-    item.permissionStatus === "granted" || item.permissionStatus === "public_domain";
-  // Sources that can be played inside the page (the primary one first). The full list of
-  // sources, including these, still appears under "المصادر" as plain links.
+  // Sources that can be played inside the page (the primary one first). The source list and
+  // the rights details are kept for the admin panel only; visitors see just the player.
   const players = item.sources
     .flatMap((src) => {
       const player = resolvePlayer(src.url, src.kind);
@@ -108,10 +104,10 @@ export function ContentDetailView({
           >
             {players.map(({ src, player }) => (
               <figure key={src.id}>
-                <MediaPlayer player={player} title={src.sourceName ?? item.title} poster={thumb} />
+                <MediaPlayer player={player} title={item.title} poster={thumb} />
                 {players.length > 1 && (
                   <figcaption className="mt-1 text-sm text-muted-foreground">
-                    {src.sourceName ?? SOURCE_KIND_LABELS[src.kind] ?? src.kind}
+                    {SOURCE_KIND_LABELS[src.kind] ?? src.kind}
                   </figcaption>
                 )}
               </figure>
@@ -169,63 +165,6 @@ export function ContentDetailView({
             <p key={i}>{p}</p>
           ))}
         </div>
-
-        {item.sources.length > 0 && (
-          <section className="mt-10" aria-labelledby="h-sources">
-            <h2 id="h-sources" className="mb-3 text-[1.125rem] font-bold text-ink">
-              المصادر
-            </h2>
-            <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-[#fffdf8]">
-              {item.sources.map((src) => {
-                const url = safeHttpUrl(src.url);
-                if (!url) return null;
-                return (
-                  <li
-                    key={src.id}
-                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-                  >
-                    <span>
-                      <span className="font-semibold">
-                        {SOURCE_KIND_LABELS[src.kind] ?? src.kind}
-                      </span>
-                      {src.sourceName && (
-                        <span className="text-muted-foreground"> — {src.sourceName}</span>
-                      )}
-                    </span>
-                    <span className="flex gap-4 text-sm">
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-brand hover:underline hover:underline-offset-4"
-                      >
-                        {src.isDownloadable && downloadAllowed ? "فتح / تحميل" : "فتح المصدر"}
-                        <ExternalLink aria-hidden size={14} />
-                      </a>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-
-        <section
-          className="mt-8 rounded-xl border border-line bg-[#f4f1e8] p-4 text-[14px] leading-[1.9] text-[#3b4a4a]"
-          aria-labelledby="h-rights"
-        >
-          <h2 id="h-rights" className="mb-1 font-bold text-ink">
-            الحقوق والإذن
-          </h2>
-          <p>
-            حالة الإذن بإعادة النشر:{" "}
-            {PERMISSION_LABELS[item.permissionStatus] ?? item.permissionStatus}
-          </p>
-          {item.copyrightNotice && <p className="mt-1">{item.copyrightNotice}</p>}
-          {item.reuseRestrictions && (
-            <p className="mt-1">قيود إعادة الاستخدام: {item.reuseRestrictions}</p>
-          )}
-        </section>
 
         {(item.categories.length > 0 || item.tags.length > 0) && (
           <section className="mt-8 space-y-4">
