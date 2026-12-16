@@ -11,22 +11,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     { url: `${SITE}/`, changeFrequency: "daily", priority: 1 },
     { url: `${SITE}/library`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE}/categories`, changeFrequency: "weekly", priority: 0.6 },
   ];
   try {
-    const { items, cats, pages } = await listSitemapData(getDb());
+    const { items, pages } = await listSitemapData(getDb());
     for (const i of items) {
       entries.push({
         url: `${SITE}/library/${encodeURIComponent(i.slug)}`,
         lastModified: i.updatedAt,
         priority: 0.8,
       });
-    }
-    for (const c of cats) {
-      if (c.count > 0) entries.push({ url: `${SITE}/categories/${encodeURIComponent(c.slug)}` });
-      for (const k of c.children) {
-        if (k.count > 0) entries.push({ url: `${SITE}/categories/${encodeURIComponent(k.slug)}` });
-      }
     }
     for (const p of pages) {
       const path = p.key === "about" ? "/about" : POLICY_ROUTES[p.key];
