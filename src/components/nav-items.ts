@@ -6,7 +6,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/about", label: "التعريف بالشيخ" },
   { href: "/library", label: "المكتبة العلمية" },
   { href: "/library?type=participation", label: "المشاركات العلمية" },
-  { href: "/categories", label: "التصنيفات" },
   { href: "/library?type=poem", label: "قصائد الشيخ" },
 ];
 

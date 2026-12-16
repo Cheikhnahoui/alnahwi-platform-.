@@ -235,7 +235,7 @@ export function ContentDetailView({
                 <ul className="flex flex-wrap gap-2">
                   {item.categories.map((c) => (
                     <li key={c.slug}>
-                      <Link href={`/categories/${encodeURIComponent(c.slug)}`} className={chip}>
+                      <Link href={`/library?category=${encodeURIComponent(c.slug)}`} className={chip}>
                         {c.name}
                       </Link>
                     </li>

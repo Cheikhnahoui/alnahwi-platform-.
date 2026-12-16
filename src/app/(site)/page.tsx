@@ -135,25 +135,6 @@ async function HomeSections() {
         </section>
       )}
 
-      {d.categories.length > 0 && (
-        <section className={section}>
-          <SectionHeading title="التصنيفات العلمية" href="/categories" />
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {d.categories.map((c) => (
-              <li key={c.id}>
-                <Link
-                  href={`/categories/${encodeURIComponent(c.slug)}`}
-                  className="flex h-full items-center justify-between gap-3 rounded-md border border-border px-4 py-3 transition-colors hover:border-accent"
-                >
-                  <span className="font-semibold">{c.name}</span>
-                  <span className="text-sm text-muted-foreground">{c.count}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {d.participations.length > 0 && (
         <section className={section}>
           <SectionHeading title="المشاركات العلمية" />
