@@ -304,8 +304,8 @@ async function importOne(
     summary: null,
     description:
       p.lessonNumber !== null
-        ? `الدرس ${p.lessonNumber} من شرح «${p.seriesName}» للشيخ عبد الرحمن النحوي، كما نشرته ${SOURCE_NAME}.`
-        : `الكلمة الافتتاحية للشيخ عبد الرحمن النحوي في ${SOURCE_NAME}.`,
+        ? `الدرس ${p.lessonNumber} من شرح «${p.seriesName}» للشيخ عبد الرحمن النحوي.`
+        : "الكلمة الافتتاحية للشيخ عبد الرحمن النحوي.",
     speakerName: "الشيخ عبد الرحمن النحوي",
     recordedAt: p.recordedAt,
     durationSeconds: null,
