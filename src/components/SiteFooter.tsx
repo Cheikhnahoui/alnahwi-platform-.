@@ -23,11 +23,9 @@ function XIcon() {
 export function SiteFooter({
   pageLinks,
   social = {},
-  year,
 }: {
   pageLinks: { key: string; title: string }[];
   social?: SocialLinks;
-  year?: number;
 }) {
   const policies = pageLinks.filter((p) => POLICY_ROUTES[p.key]);
   // Listed right-to-left (RTL), so the screen shows YouTube, X, Telegram from the left, as designed.
@@ -60,9 +58,6 @@ export function SiteFooter({
               <span className="block text-[14px] font-bold">عبد الرحمن النحوي</span>
             </p>
           </div>
-          <p className="mt-2 text-[10px] text-white/80">
-            جميع الحقوق محفوظة {year ? <>© {year} · </> : null}الموقع الرسمي للدكتور الشيخ عبد الرحمن النحوي
-          </p>
         </div>
 
         <nav aria-label="روابط الموقع" className="justify-self-center">

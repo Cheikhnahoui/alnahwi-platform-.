@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { PageContainer } from "@/components/PageContainer";
 import { PageHeader } from "@/components/PageHeader";
 import { getPublishedPageCached } from "@/lib/content/public";
-import { formatDate, toParagraphs } from "@/lib/format";
+import { toParagraphs } from "@/lib/format";
 
 /** Metadata for a managed page: indexable only once it is published with content. */
 export async function staticPageMetadata(key: string, fallbackTitle: string): Promise<Metadata> {
@@ -36,11 +36,10 @@ export async function StaticPageView({
       </PageContainer>
     );
   }
-  const updated = formatDate(page.updatedAt);
   return (
     <PageContainer narrow>
       <article>
-        <PageHeader title={page.title} lead={updated ? `آخر تحديث: ${updated}` : null} />
+        <PageHeader title={page.title} />
         <div className="max-w-[68ch] space-y-5 text-[1.0625rem] leading-[2.05] text-[#2b3a37]">
           {toParagraphs(page.body).map((p, i) => (
             <p key={i} className="whitespace-pre-line">

@@ -14,7 +14,7 @@ async function FooterWithLinks() {
   } catch (err) {
     console.error("Footer: could not load page links", err instanceof Error ? err.message : err);
   }
-  return <SiteFooter pageLinks={links} social={social} year={new Date().getFullYear()} />;
+  return <SiteFooter pageLinks={links} social={social} />;
 }
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
