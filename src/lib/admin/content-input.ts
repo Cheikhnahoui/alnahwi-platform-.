@@ -22,6 +22,9 @@ export type ContentData = {
   contentTypeId: string;
   summary: string | null;
   description: string | null;
+  /** undefined = not edited: the saved transcript stays as it is. */
+  transcript?: string | null;
+  transcriptReviewed?: boolean;
   speakerName: string | null;
   recordedAt: Date | null;
   durationSeconds: number | null;
@@ -66,6 +69,10 @@ export function parseContentForm(fd: FormData): ParseResult {
 
   const summary = opt("summary", 500, "الملخص");
   const description = opt("description", 20000, "الوصف");
+  // An empty box clears the transcript only if the form was opened with one in it. Otherwise
+  // a transcript imported while the form was open would be lost on save.
+  const transcriptText = opt("transcript", 200000, "نص الدرس")?.replace(/\r\n?/g, "\n") ?? null;
+  const transcriptEdited = transcriptText !== null || str("transcriptLoaded") === "1";
   const speakerName = opt("speakerName", 200, "اسم المتحدث");
   const copyrightNotice = opt("copyrightNotice", 1000, "إشعار الحقوق");
   const reuseRestrictions = opt("reuseRestrictions", 1000, "قيود إعادة الاستخدام");
@@ -153,6 +160,10 @@ export function parseContentForm(fd: FormData): ParseResult {
       contentTypeId,
       summary,
       description,
+      ...(transcriptEdited && {
+        transcript: transcriptText,
+        transcriptReviewed: fd.get("transcriptReviewed") === "on",
+      }),
       speakerName,
       recordedAt,
       durationSeconds: dur ?? null,
