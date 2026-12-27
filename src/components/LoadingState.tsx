@@ -16,7 +16,7 @@ export function LoadingState({
         {Array.from({ length: cards }, (_, i) => (
           <li
             key={i}
-            className={`animate-pulse rounded-xl border border-line bg-[#ffffff] p-5 ${layout === "grid" ? "h-44" : "h-20"}`}
+            className={`animate-pulse rounded-3xl border border-line bg-[#ffffff] p-5 ${layout === "grid" ? "h-44" : "h-20"}`}
           >
             <span className="block h-3 w-20 rounded bg-[#ededed]" />
             <span className="mt-4 block h-4 w-3/4 rounded bg-[#e6e6e6]" />

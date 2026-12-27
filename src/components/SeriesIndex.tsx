@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { SeriesSummary } from "@/lib/content/queries";
 import { lessonCountLabel } from "@/lib/content/series";
 import { formatDurationWords } from "@/lib/format";
+import { Medallion, type Motif } from "./Artwork";
+import { Pill } from "./Pill";
 
 const monthYear = new Intl.DateTimeFormat("ar-u-nu-latn", {
   month: "long",
@@ -16,38 +18,43 @@ export function seriesPeriod(s: Pick<SeriesSummary, "firstDate" | "lastDate">): 
   return a === b ? a : `${a} – ${b}`;
 }
 
-/** The lesson series as a table of contents: one row per text, its name set in calligraphy. */
+/** The emblem follows the subject of the text; a series not listed here gets the open book. */
+const SERIES_MOTIF: Record<string, Motif> = {
+  "متن-ابن-عاشر": "book",
+  "مراقي-السعود": "steps",
+  "قرة-الأبصار": "mosque",
+};
+
+/** The lesson series as cards: a round emblem, the name in calligraphy, subject and counts. */
 export function SeriesIndex({ series }: { series: SeriesSummary[] }) {
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {series.map((s) => {
         const duration = formatDurationWords(s.totalSeconds);
-        const period = seriesPeriod(s);
         return (
           <li
             key={s.slug}
-            className="relative grid items-center gap-x-10 gap-y-2 py-6 transition-colors focus-within:bg-surface hover:bg-surface md:grid-cols-[230px_minmax(0,1fr)_auto] md:px-4"
+            className="group relative flex items-center gap-4 rounded-3xl border border-line bg-white p-4 shadow-card transition-shadow focus-within:shadow-lift hover:shadow-lift lg:p-5"
           >
-            <h3 className="font-calligraphy text-[2.125rem] leading-[1.5] text-ink">
-              <Link
-                href={`/series/${encodeURIComponent(s.slug)}`}
-                className="after:absolute after:inset-0"
-              >
-                {s.name}
-              </Link>
-            </h3>
-            {s.intro ? (
-              <p className="max-w-[60ch] text-[1rem] leading-[1.9] text-body">{s.intro}</p>
-            ) : (
-              <p className="text-[1rem] text-body">{s.subject}</p>
-            )}
-            <p className="flex flex-wrap gap-x-4 text-[14px] text-soft md:block md:min-w-[190px] md:text-end">
-              <span className="font-bold text-ink md:block md:text-[1.0625rem]">
-                {lessonCountLabel(s.count)}
-              </span>
-              {duration && <span className="md:block">{duration}</span>}
-              {period && <span className="md:block">{period}</span>}
-            </p>
+            <Medallion
+              motif={SERIES_MOTIF[s.slug] ?? "book"}
+              className="w-[104px] shrink-0 transition-transform duration-300 group-hover:scale-[1.03] lg:w-[120px]"
+            />
+            <div className="min-w-0">
+              <h3 className="font-calligraphy text-[1.875rem] leading-[1.5] text-ink">
+                <Link
+                  href={`/series/${encodeURIComponent(s.slug)}`}
+                  className="after:absolute after:inset-0 after:rounded-3xl"
+                >
+                  {s.name}
+                </Link>
+              </h3>
+              {s.subject && <p className="text-[16px] text-soft">{s.subject}</p>}
+              <ul className="mt-3 flex flex-wrap gap-2">
+                <Pill>{lessonCountLabel(s.count)}</Pill>
+                {duration && <Pill>{duration}</Pill>}
+              </ul>
+            </div>
           </li>
         );
       })}

@@ -4,7 +4,7 @@ import { hasActiveFilters } from "@/lib/content/params";
 import type { CategorySummary } from "@/lib/content/queries";
 
 const field =
-  "h-12 rounded-lg border border-[#8c8c8c] bg-white px-4 text-[1rem] text-ink outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand";
+  "h-12 rounded-full border border-[#8c8c8c] bg-white px-5 text-[1rem] text-ink outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand";
 const select = `${field} min-w-0 flex-1 sm:flex-none`;
 
 /** GET form with search + filters + sort. `categories` omitted = no category filter. */
@@ -82,7 +82,7 @@ export function FilterPanel({
       </select>
       <button
         type="submit"
-        className="h-12 basis-full rounded-lg sm:basis-auto bg-brand px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
+        className="h-12 basis-full rounded-full sm:basis-auto bg-brand px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
       >
         بحث
       </button>

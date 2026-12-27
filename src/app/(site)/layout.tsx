@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { BackToTop } from "@/components/BackToTop";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getSocialLinksCached, listPublishedPageLinksCached } from "@/lib/content/public";
@@ -27,9 +28,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         انتقل إلى المحتوى
       </a>
       <SiteHeader />
-      <main id="main" className="flex-1">
+      <main id="main" className="site-main flex-1">
         {children}
       </main>
+      <BackToTop />
       <Suspense fallback={<SiteFooter pageLinks={[]} />}>
         <FooterWithLinks />
       </Suspense>

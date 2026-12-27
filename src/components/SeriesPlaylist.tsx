@@ -53,7 +53,7 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
 
   return (
     <section aria-label="قائمة الدروس" className="relative">
-      <div className="sticky top-2 z-10 mb-6">
+      <div className="sticky top-2 z-10 lg:top-[84px] mb-6">
         <AudioPlayer
           audioRef={audio}
           label="مشغّل السلسلة"
@@ -99,11 +99,14 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
         </AudioPlayer>
       </div>
 
-      <ol className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
+      <ol className="grid gap-3 sm:grid-cols-2">
         {lessons.map((l, i) => {
           const active = i === current;
           return (
-            <li key={l.id} className="flex items-center gap-4 border-b border-line py-2.5">
+            <li
+              key={l.id}
+              className="flex items-center gap-4 rounded-2xl border border-line bg-white px-4 py-2 transition-colors hover:border-ink"
+            >
               <button
                 type="button"
                 onClick={() => start(i)}
@@ -115,7 +118,7 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-30 ${
                   active
                     ? "bg-brand text-white"
-                    : "border border-ink bg-white text-ink hover:bg-ink hover:text-white"
+                    : "bg-surface text-ink hover:bg-ink hover:text-white"
                 }`}
               >
                 {active && playing ? (

@@ -16,7 +16,7 @@ export function MediaPlayer({
 }) {
   if (player.type === "iframe") {
     return (
-      <div className="aspect-video w-full overflow-hidden rounded-md border border-border bg-black">
+      <div className="aspect-video w-full overflow-hidden rounded-3xl bg-black shadow-card">
         <iframe
           src={player.src}
           title={title}
@@ -36,7 +36,7 @@ export function MediaPlayer({
         playsInline
         preload="metadata"
         poster={poster ?? undefined}
-        className="aspect-video w-full rounded-md border border-border bg-black"
+        className="aspect-video w-full rounded-3xl bg-black shadow-card"
       >
         <source src={player.src} />
         متصفحك لا يدعم تشغيل الفيديو.

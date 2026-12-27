@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wave } from "./Artwork";
 
 export type Crumb = { href?: string; label: string };
 
@@ -20,9 +21,10 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="mb-8">
+    <header className="bleed on-dark relative isolate mb-10 pb-16 pt-8 text-white sm:mb-12 sm:pb-24 sm:pt-12">
+      <div aria-hidden className="night absolute inset-x-0 bottom-1 top-0 -z-10" />
       {crumbs && crumbs.length > 0 && (
-        <nav aria-label="مسار التنقل" className="mb-4 text-[15px] text-soft lg:text-[14px]">
+        <nav aria-label="مسار التنقل" className="mb-4 text-[15px] text-white/75">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {crumbs.map((c, i) => (
               <li key={`${c.label}-${i}`} className="flex items-center gap-2">
@@ -30,7 +32,7 @@ export function PageHeader({
                 {c.href ? (
                   <Link
                     href={c.href}
-                    className="-my-2 inline-block py-2 hover:text-ink hover:underline"
+                    className="-my-2 inline-block py-2 hover:text-white hover:underline"
                   >
                     {c.label}
                   </Link>
@@ -45,8 +47,8 @@ export function PageHeader({
       <h1
         className={
           calligraphic
-            ? "font-calligraphy text-[2.75rem] leading-[1.45] text-ink sm:text-[3.5rem]"
-            : "text-[2rem] font-bold leading-[1.35] text-ink sm:text-[2.5rem]"
+            ? "font-calligraphy text-[2.75rem] leading-[1.45] sm:text-[4rem]"
+            : "font-calligraphy text-[2.25rem] font-bold leading-[1.5] sm:text-[3rem]"
         }
       >
         {kicker && (
@@ -58,8 +60,11 @@ export function PageHeader({
         )}
         {title}
       </h1>
-      {lead && <p className="mt-3 max-w-[62ch] text-[1.125rem] leading-[1.9] text-body">{lead}</p>}
+      {lead && (
+        <p className="mt-3 max-w-[62ch] text-[1.125rem] leading-[1.9] text-white/85">{lead}</p>
+      )}
       {children}
+      <Wave className="-bottom-0.5 left-0 text-paper" />
     </header>
   );
 }

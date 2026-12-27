@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { LoadingState } from "@/components/LoadingState";
+import { PageHeader } from "@/components/PageHeader";
 import { PageContainer } from "@/components/PageContainer";
 import { StaticPageView, staticPageMetadata } from "@/components/StaticPageView";
 
@@ -12,6 +13,7 @@ export default function Page() {
     <Suspense
       fallback={
         <PageContainer narrow>
+          <PageHeader title="عن الشيخ" />
           <LoadingState cards={1} />
         </PageContainer>
       }

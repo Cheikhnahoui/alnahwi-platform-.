@@ -23,8 +23,15 @@ export function LessonTranscript({
     </div>
   );
   return (
-    <section dir="rtl" className="mt-10" aria-labelledby="h-transcript">
-      <h2 id="h-transcript" className="text-[1.375rem] font-bold text-ink">
+    <section
+      dir="rtl"
+      className="mt-10 rounded-3xl border border-line bg-white p-5 shadow-card sm:p-8"
+      aria-labelledby="h-transcript"
+    >
+      <h2
+        id="h-transcript"
+        className="font-calligraphy text-[1.75rem] font-bold leading-[1.5] text-ink"
+      >
         نص الدرس
       </h2>
       {!reviewed && (

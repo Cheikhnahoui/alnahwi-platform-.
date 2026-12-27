@@ -11,15 +11,17 @@ export function SectionHeading({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-5 flex items-center justify-between gap-4 border-t-2 border-ink pt-4">
-      <h2 className="text-[22px] font-bold lg:text-[20px] leading-tight text-ink">{title}</h2>
+    <div className="mb-6 flex items-center justify-between gap-4">
+      <h2 className="font-calligraphy text-[1.875rem] font-bold leading-[1.5] text-ink sm:text-[2.25rem]">
+        {title}
+      </h2>
       {href && (
         <Link
           href={href}
-          className="flex shrink-0 items-center gap-1.5 py-2 text-[15px] font-medium text-ink lg:py-0 lg:text-[12px] hover:underline"
+          className="flex min-h-11 shrink-0 items-center gap-1.5 text-[15px] font-semibold text-ink underline-offset-4 hover:underline"
         >
           {linkLabel}
-          <ArrowLeft aria-hidden size={14} />
+          <ArrowLeft aria-hidden size={16} />
         </Link>
       )}
     </div>

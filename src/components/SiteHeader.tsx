@@ -7,17 +7,13 @@ import { NAV_ITEMS } from "./nav-items";
 
 export function SiteHeader() {
   return (
-    <header className="relative z-20 h-[59px] border-b border-line bg-white">
-      <div className="mx-auto flex h-full max-w-[1280px] items-center gap-4 px-4 lg:px-[72px]">
+    <header className="on-dark relative z-30 h-[72px] border-b border-white/15 bg-ink text-white lg:sticky lg:top-0">
+      <div className="mx-auto flex h-full max-w-[1200px] items-center gap-4 px-4 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="الصفحة الرئيسية">
-          <BrandLogo className="h-[54px]" />
+          <BrandLogo />
           <span className="leading-tight">
-            <span className="block text-[13px] text-soft lg:text-[11px]">
-              الموقع الرسمي للدكتور الشيخ
-            </span>
-            <span className="block text-[17px] font-bold text-ink lg:text-[14px]">
-              عبد الرحمن النحوي
-            </span>
+            <span className="block text-[13px] text-white/75">الموقع الرسمي للدكتور الشيخ</span>
+            <span className="block text-[18px] font-bold">عبد الرحمن النحوي</span>
           </span>
         </Link>
 
@@ -26,10 +22,14 @@ export function SiteHeader() {
           fallback={
             <nav
               aria-label="التنقل الرئيسي"
-              className="hidden flex-1 items-center justify-center gap-[30px] lg:flex"
+              className="hidden flex-1 items-center justify-center gap-1 lg:flex"
             >
               {NAV_ITEMS.map((i) => (
-                <Link key={i.href} href={i.href} className="text-[12px] font-semibold text-soft">
+                <Link
+                  key={i.href}
+                  href={i.href}
+                  className="px-3.5 py-2 text-[15px] font-semibold text-white/80"
+                >
                   {i.label}
                 </Link>
               ))}
@@ -39,31 +39,13 @@ export function SiteHeader() {
           <MainNav items={NAV_ITEMS} />
         </Suspense>
 
-        <form
-          action="/library"
-          method="get"
-          role="search"
-          className="hidden h-8 w-[180px] shrink-0 items-center rounded-full border border-line bg-white focus-within:border-ink ps-4 pe-1 lg:flex"
+        <Link
+          href="/library"
+          aria-label="البحث في المكتبة"
+          className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 transition-colors hover:bg-white hover:text-ink lg:flex"
         >
-          <label htmlFor="site-search" className="sr-only">
-            ابحث في الموقع
-          </label>
-          <input
-            id="site-search"
-            name="q"
-            type="search"
-            maxLength={100}
-            placeholder="ابحث في الموقع..."
-            className="min-w-0 flex-1 bg-transparent text-[11px] text-foreground outline-none placeholder:text-[#6b6b6b]"
-          />
-          <button
-            type="submit"
-            aria-label="بحث"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-ink"
-          >
-            <Search aria-hidden size={15} />
-          </button>
-        </form>
+          <Search aria-hidden size={20} />
+        </Link>
       </div>
     </header>
   );

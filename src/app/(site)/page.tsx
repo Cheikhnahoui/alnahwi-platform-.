@@ -10,6 +10,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { SeriesIndex } from "@/components/SeriesIndex";
 import { getHomeDataCached, listSeriesCached } from "@/lib/content/public";
 import type { ContentListItem } from "@/lib/content/queries";
+import { lessonCountLabel } from "@/lib/content/series";
+import { Pill } from "@/components/Pill";
 import { formatDate } from "@/lib/format";
 
 const KIND_LABELS: Record<string, string> = {
@@ -51,14 +53,19 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
       />
-      <HomeHero />
-      <section aria-label="أنواع المواد" className="mx-auto w-full max-w-[1104px] px-4 pt-[34px]">
-        <TypeTiles />
+      <HomeHero stats={<HomeStats />} />
+      <section
+        aria-label="أقسام المكتبة"
+        className="mx-auto w-full max-w-[1200px] px-4 pt-8 sm:px-6 sm:pt-12"
+      >
+        <Suspense fallback={<TypeTiles />}>
+          <TilesWithCounts />
+        </Suspense>
       </section>
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-[1104px] px-4 py-10">
+          <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
             <LoadingState />
           </div>
         }
@@ -66,6 +73,25 @@ export default function HomePage() {
         <HomeSections />
       </Suspense>
     </>
+  );
+}
+
+async function TilesWithCounts() {
+  await connection(); // keep the database out of `next build`
+  const d = await getHomeDataCached();
+  return <TypeTiles counts={Object.fromEntries(d.types.map((t) => [t.key, t.count]))} />;
+}
+
+async function HomeStats() {
+  await connection();
+  const [d, series] = await Promise.all([getHomeDataCached(), listSeriesCached()]);
+  if (d.totalPublished === 0) return null;
+  const lessons = series.reduce((n, s) => n + s.count, 0);
+  return (
+    <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
+      <Pill onDark>{d.totalPublished} مادة منشورة</Pill>
+      {lessons > 0 && <Pill onDark>{lessonCountLabel(lessons)} في شرح المتون</Pill>}
+    </ul>
   );
 }
 
@@ -88,26 +114,14 @@ async function HomeSections() {
   const seen = new Set<string>();
   const fresh = (items: ContentListItem[]) =>
     items.filter((i) => !seen.has(i.id) && Boolean(seen.add(i.id)));
-  const latest = fresh(d.latest.slice(0, 4));
+  const latest = fresh(d.latest.slice(0, 3));
   const featured = fresh(d.featured);
   const lectures = fresh(d.lectures);
   const writings = fresh(d.writings);
 
-  const section = "mx-auto w-full max-w-[1104px] px-4 pt-12";
+  const section = "mx-auto w-full max-w-[1200px] px-4 pt-16 sm:px-6";
   return (
-    <div className="pb-4">
-      {d.aboutExcerpt && (
-        <section className={section} aria-labelledby="h-about">
-          <SectionHeading title="عن الشيخ" href="/about" linkLabel="اقرأ المزيد" />
-          <h2 id="h-about" className="sr-only">
-            عن الشيخ
-          </h2>
-          <p className="max-w-[72ch] whitespace-pre-line text-[1.125rem] leading-[2] text-body">
-            {d.aboutExcerpt}
-          </p>
-        </section>
-      )}
-
+    <div className="pb-16">
       {series.length > 0 && (
         <section className={section}>
           <SectionHeading
@@ -119,38 +133,50 @@ async function HomeSections() {
         </section>
       )}
 
+      {d.aboutExcerpt && (
+        <section className={section} aria-labelledby="h-about">
+          <SectionHeading title="عن الشيخ" href="/about" linkLabel="اقرأ المزيد" />
+          <h2 id="h-about" className="sr-only">
+            عن الشيخ
+          </h2>
+          <p className="rounded-3xl border border-line bg-white p-6 whitespace-pre-line text-[1.125rem] leading-[2.1] text-body shadow-card sm:p-10 sm:text-[1.25rem]">
+            {d.aboutExcerpt}
+          </p>
+        </section>
+      )}
+
       {latest.length > 0 && (
         <section className={section}>
           <SectionHeading title="أحدث المواد العلمية" href="/library" />
-          <ContentGrid items={latest} columns={4} />
+          <ContentGrid items={latest} />
         </section>
       )}
 
       {featured.length > 0 && (
         <section className={section}>
           <SectionHeading title="مواد مختارة" />
-          <ContentGrid items={featured} columns={4} />
+          <ContentGrid items={featured} />
         </section>
       )}
 
       {lectures.length > 0 && (
         <section className={section}>
           <SectionHeading title="المحاضرات والدروس" href="/library?type=lecture" />
-          <ContentGrid items={lectures} columns={4} />
+          <ContentGrid items={lectures} />
         </section>
       )}
 
       {writings.length > 0 && (
         <section className={section}>
           <SectionHeading title="الكتب والبحوث والمقالات" href="/library?type=research" />
-          <ContentGrid items={writings} columns={4} />
+          <ContentGrid items={writings} />
         </section>
       )}
 
       {d.participations.length > 0 && (
         <section className={section}>
           <SectionHeading title="المشاركات العلمية" />
-          <ul className="divide-y divide-border rounded-md border border-border">
+          <ul className="divide-y divide-line rounded-3xl border border-line bg-white shadow-card">
             {d.participations.map((p) => (
               <li
                 key={p.id}
@@ -172,7 +198,7 @@ async function HomeSections() {
         <section className={`${section} text-center`}>
           <Link
             href="/library"
-            className="inline-block rounded-md bg-brand px-8 py-3 text-lg font-semibold text-white hover:opacity-90"
+            className="inline-block rounded-full bg-brand px-10 py-4 text-lg font-semibold text-white hover:opacity-90"
           >
             تصفّح المكتبة كاملة ({d.totalPublished})
           </Link>

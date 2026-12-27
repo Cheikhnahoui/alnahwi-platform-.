@@ -24,12 +24,12 @@
   --accent-foreground: #ffffff;
   --focus: #0a0a0a;
 
-  --paper: #ffffff;
+  --paper: #f4f4f4;
   --ink: #0a0a0a;
   --brand: #0a0a0a;
   --footer: #0a0a0a;
   --line: #dedede;
-  --surface: #f6f6f6;
+  --surface: #f4f4f4;
   --body: #262626;
   --soft: #595959;
 }
@@ -50,6 +50,8 @@
   --color-surface: var(--surface);
   --color-body: var(--body);
   --color-soft: var(--soft);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 28px -14px rgb(0 0 0 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.06), 0 26px 44px -18px rgb(0 0 0 / 0.38);
   --font-verse: "Amiri", "IBM Plex Sans Arabic", serif;
   --font-calligraphy: "Aref Ruqaa", "IBM Plex Sans Arabic", serif;
   --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
@@ -83,7 +85,47 @@ body {
   }
 }
 
-/* Focus ring on dark panels (the audio player). */
+/* Night sky of the banners: near-black with a few still stars. */
+.night {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.75) 1px, transparent 1.6px),
+    radial-gradient(circle, rgb(255 255 255 / 0.4) 0.8px, transparent 1.4px),
+    radial-gradient(circle, rgb(255 255 255 / 0.55) 0.9px, transparent 1.5px),
+    radial-gradient(90% 120% at 85% 0%, #333 0%, transparent 60%);
+  background-position:
+    30px 40px,
+    110px 150px,
+    210px 90px,
+    0 0;
+  background-size:
+    260px 230px,
+    190px 270px,
+    330px 310px,
+    100% 100%;
+}
+
+/*
+ * Page banner: the header block of a public page, stretched over the full window from inside its
+ * centred column. `main` clips the scrollbar's width, and the negative top margin cancels the
+ * padding of PageContainer. Outside the public pages (the admin preview) it stays a plain block.
+ */
+.site-main {
+  overflow-x: clip;
+}
+.site-main .bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  margin-top: -2.5rem;
+}
+@media (min-width: 640px) {
+  .site-main .bleed {
+    margin-top: -3.5rem;
+  }
+}
+
+/* Focus ring on dark areas. */
+.night :focus-visible,
 .on-dark :focus-visible {
   outline-color: #fff;
 }

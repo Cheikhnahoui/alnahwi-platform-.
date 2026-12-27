@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Send } from "lucide-react";
 import type { SocialLinks } from "@/lib/content/queries";
+import { Wave } from "./Artwork";
 import { BrandLogo } from "./BrandLogo";
 import { FOOTER_LINKS, POLICY_ROUTES } from "./nav-items";
 
@@ -36,72 +37,61 @@ export function SiteFooter({
   ].filter((s) => s.href);
 
   return (
-    <footer className="relative mt-4 overflow-hidden bg-footer text-white">
-      {/* Corner ornaments (decorative) */}
-      <div
-        aria-hidden
-        className="pattern-lattice absolute inset-y-0 start-0 hidden w-[110px] opacity-25 [mask-image:linear-gradient(to_left,#000,transparent)] md:block"
-      />
-      <div
-        aria-hidden
-        className="pattern-lattice absolute inset-y-0 end-0 hidden w-[110px] opacity-25 [mask-image:linear-gradient(to_right,#000,transparent)] md:block"
-      />
-      <div className="relative mx-auto grid min-h-[106px] max-w-[1104px] items-center gap-5 px-4 pb-5 pt-[17px] md:grid-cols-[1fr_auto_1fr]">
-        <div className="justify-self-start">
-          <div className="flex items-center gap-2.5">
-            {/* The logo has dark lettering, so on the black footer it sits on a light badge. */}
-            <span className="flex shrink-0 rounded-xl bg-white p-1">
-              <BrandLogo className="h-14" />
-            </span>
-            <p className="leading-tight">
-              <span className="block text-[13px] text-white/85 lg:text-[11px]">
-                الموقع الرسمي للدكتور الشيخ
-              </span>
-              <span className="block text-[17px] font-bold lg:text-[14px]">عبد الرحمن النحوي</span>
-            </p>
+    <footer className="on-dark relative overflow-hidden bg-paper pt-8 text-white sm:pt-12">
+      <Wave className="top-px text-footer" />
+      <div className="bg-footer">
+        <div className="relative mx-auto grid max-w-[1200px] items-center gap-6 px-4 pb-10 pt-6 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
+          <div className="justify-self-start">
+            <div className="flex items-center gap-2.5">
+              <BrandLogo size={64} />
+              <p className="leading-tight">
+                <span className="block text-[13px] text-white/75">الموقع الرسمي للدكتور الشيخ</span>
+                <span className="block text-[18px] font-bold">عبد الرحمن النحوي</span>
+              </p>
+            </div>
           </div>
+
+          <nav aria-label="روابط الموقع" className="justify-self-center">
+            <ul className="flex flex-wrap items-center justify-center gap-y-1 text-[15px]">
+              {[
+                ...FOOTER_LINKS,
+                ...policies.map((p) => ({ href: POLICY_ROUTES[p.key], label: p.title })),
+              ].map((l, i) => (
+                <li
+                  key={l.href}
+                  className={`px-3 sm:px-5 ${i > 0 ? "border-s border-white/30" : ""} leading-[14px]`}
+                >
+                  <Link
+                    href={l.href}
+                    className="-my-3 inline-block py-3 text-white/90 hover:text-white"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {socials.length > 0 ? (
+            <ul className="flex items-center justify-self-end gap-[9px]" aria-label="وسائل التواصل">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white hover:bg-white/10"
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span aria-hidden />
+          )}
         </div>
-
-        <nav aria-label="روابط الموقع" className="justify-self-center">
-          <ul className="flex flex-wrap items-center justify-center gap-y-1 text-[15px] lg:text-[11px]">
-            {[
-              ...FOOTER_LINKS,
-              ...policies.map((p) => ({ href: POLICY_ROUTES[p.key], label: p.title })),
-            ].map((l, i) => (
-              <li
-                key={l.href}
-                className={`px-3 sm:px-5 ${i > 0 ? "border-s border-white/30" : ""} leading-[14px]`}
-              >
-                <Link
-                  href={l.href}
-                  className="-my-3 inline-block py-3 text-white/90 hover:text-white lg:my-0 lg:inline lg:py-0"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {socials.length > 0 ? (
-          <ul className="flex items-center justify-self-end gap-[9px]" aria-label="وسائل التواصل">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-11 w-11 items-center lg:h-6 lg:w-6 justify-center rounded-full border border-white/60 text-white hover:bg-white/10"
-                >
-                  {s.icon}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <span aria-hidden />
-        )}
       </div>
     </footer>
   );

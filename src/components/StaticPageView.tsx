@@ -45,27 +45,31 @@ export async function StaticPageView({
       <PageContainer narrow>
         <article>
           <PageHeader title={page.title} />
-          <Prose blocks={blocks} />
+          <div className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-10">
+            <Prose blocks={blocks} />
+          </div>
         </article>
       </PageContainer>
     );
   }
   return (
     <PageContainer>
-      <article className="grid gap-x-16 lg:grid-cols-[minmax(0,1fr)_270px]">
+      <PageHeader title={page.title} />
+      <article className="grid gap-x-10 lg:grid-cols-[minmax(0,1fr)_290px]">
         <div>
-          <PageHeader title={page.title} />
           <PageIndex items={sections.map((b) => ({ id: b.id, label: b.text }))} />
-          <Prose blocks={blocks} />
+          <div className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-10">
+            <Prose blocks={blocks} />
+          </div>
         </div>
         <nav
           aria-labelledby="h-toc"
-          className="hidden self-start border-s border-line ps-6 lg:sticky lg:top-8 lg:mt-24 lg:block"
+          className="hidden self-start rounded-3xl border border-line bg-white p-6 shadow-card lg:sticky lg:top-24 lg:block"
         >
-          <h2 id="h-toc" className="mb-3 text-[14px] font-bold text-ink">
+          <h2 id="h-toc" className="mb-3 font-calligraphy text-[1.375rem] font-bold text-ink">
             في هذه الصفحة
           </h2>
-          <ol className="space-y-2.5 text-[14px] leading-[1.7] text-soft">
+          <ol className="space-y-2.5 text-[15px] leading-[1.7] text-soft">
             {sections.map((b) => (
               <li key={b.id}>
                 <a href={`#${b.id}`} className="hover:text-ink hover:underline">

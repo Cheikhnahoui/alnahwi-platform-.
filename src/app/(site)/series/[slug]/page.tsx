@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LoadingState } from "@/components/LoadingState";
 import { PageContainer } from "@/components/PageContainer";
+import { Pill } from "@/components/Pill";
 import { PageHeader } from "@/components/PageHeader";
 import { seriesPeriod } from "@/components/SeriesIndex";
+import { OtherSections } from "@/components/OtherSections";
 import { SeriesPlaylist } from "@/components/SeriesPlaylist";
 import { getSeriesCached } from "@/lib/content/public";
 import { lessonCountLabel, typeHeading } from "@/lib/content/series";
@@ -33,6 +35,7 @@ export default function SeriesPage({ params }: Props) {
     <Suspense
       fallback={
         <PageContainer narrow>
+          <PageHeader title="سلاسل الدروس" />
           <LoadingState cards={3} layout="list" />
         </PageContainer>
       }
@@ -67,9 +70,11 @@ async function SeriesView({ params }: Props) {
           { label: series.name },
         ]}
       >
-        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-soft">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {facts.map((f) => (
-            <li key={f}>{f}</li>
+            <Pill key={f} onDark>
+              {f}
+            </Pill>
           ))}
         </ul>
       </PageHeader>
@@ -82,6 +87,7 @@ async function SeriesView({ params }: Props) {
           src: l.audioUrl,
         }))}
       />
+      <OtherSections />
     </PageContainer>
   );
 }

@@ -20,7 +20,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
             <h2
               key={i}
               id={b.id}
-              className="mb-3 mt-12 scroll-mt-6 text-[1.5rem] font-bold leading-snug text-ink first:mt-0"
+              className="mb-3 mt-12 scroll-mt-24 text-[1.5rem] font-bold leading-snug text-ink first:mt-0"
             >
               {b.text}
             </h2>

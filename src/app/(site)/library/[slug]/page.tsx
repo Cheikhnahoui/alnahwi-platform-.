@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentDetailView } from "@/components/ContentDetailView";
 import { LoadingState } from "@/components/LoadingState";
+import { OtherSections } from "@/components/OtherSections";
+import { PageHeader } from "@/components/PageHeader";
 import { PageContainer } from "@/components/PageContainer";
 import { getContentBySlugCached, getSeriesContextCached } from "@/lib/content/public";
 import { safeDecode } from "@/lib/format";
@@ -28,6 +30,7 @@ export default function ItemPage({ params }: Props) {
     <Suspense
       fallback={
         <PageContainer narrow>
+          <PageHeader title="المكتبة العلمية" />
           <LoadingState cards={1} />
         </PageContainer>
       }
@@ -45,6 +48,7 @@ async function ItemView({ params }: Props) {
   return (
     <PageContainer narrow>
       <ContentDetailView item={item} series={series} />
+      <OtherSections />
     </PageContainer>
   );
 }

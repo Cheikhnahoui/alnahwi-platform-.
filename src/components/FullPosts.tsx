@@ -19,9 +19,12 @@ function OpenItem({ slug }: { slug: string }) {
 /** Every poem in full, one after another, set as verse. */
 export function PoemList({ items }: { items: FullTextItem[] }) {
   return (
-    <div className="divide-y divide-line">
+    <div className="space-y-8">
       {items.map((item) => (
-        <article key={item.id} className="py-14 first:pt-2">
+        <article
+          key={item.id}
+          className="rounded-3xl border border-line bg-white px-4 py-9 shadow-card sm:px-10 sm:py-12"
+        >
           <h2 className="mx-auto max-w-[46ch] text-center text-[1.1875rem] font-bold leading-[1.9] text-ink">
             {item.title}
           </h2>
@@ -54,14 +57,14 @@ export function FullPosts({ items }: { items: FullTextItem[] }) {
       {items.length > 3 && (
         <PageIndex items={items.map((i) => ({ id: `p-${i.id}`, label: i.title }))} />
       )}
-      <div className="divide-y divide-line border-t border-line">
+      <div className="space-y-8">
         {items.map((item) => (
           <article
             key={item.id}
             id={`p-${item.id}`}
-            className="grid scroll-mt-2 gap-x-14 gap-y-4 py-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:py-14"
+            className="grid scroll-mt-24 gap-x-12 gap-y-4 rounded-3xl border border-line bg-white p-5 shadow-card sm:p-10 lg:grid-cols-[280px_minmax(0,1fr)]"
           >
-            <h2 className="text-[1.375rem] font-bold leading-[1.6] text-ink lg:sticky lg:top-6 lg:self-start">
+            <h2 className="text-[1.375rem] font-bold leading-[1.6] text-ink lg:sticky lg:top-28 lg:self-start">
               {item.title}
             </h2>
             <div className="max-w-[66ch] space-y-5 text-[1.125rem] leading-[2] text-body">

@@ -1,36 +1,32 @@
+import { Suspense } from "react";
 import { Search } from "lucide-react";
-import { HeroPortrait, findPortrait } from "./HeroPortrait";
+import { Arch, Wave } from "./Artwork";
+import { findPortrait } from "./HeroPortrait";
 
-export function HomeHero() {
+/** Night banner of the home page. `stats` streams in, so the banner itself never waits for data. */
+export function HomeHero({ stats }: { stats?: React.ReactNode }) {
   const portrait = findPortrait();
   return (
-    <section className="relative bg-paper overflow-hidden border-b border-line">
-      <div
-        aria-hidden
-        className="pattern-lattice absolute inset-y-0 end-0 hidden w-[120px] opacity-[.16] [mask-image:linear-gradient(to_right,#000,transparent)] md:block"
-      />
-      <div className="relative mx-auto h-full max-w-[1280px] min-[1180px]:h-[281px]">
-        {portrait && <HeroPortrait src={portrait} />}
-        <div
-          className={`px-4 pb-10 ${portrait ? "pt-6" : "pt-10"} min-[1180px]:absolute min-[1180px]:start-[670px] min-[1180px]:top-[34px] min-[1180px]:w-[372px] min-[1180px]:p-0`}
-        >
-          <div className="flex h-5 w-full max-w-[340px] items-center justify-center gap-2.5 text-ink">
-            <span aria-hidden className="flex items-center">
-              <span className="h-px w-9 bg-ink" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-ink" />
+    <section className="on-dark relative isolate overflow-hidden text-white">
+      <div aria-hidden className="night absolute inset-x-0 bottom-1 top-0 -z-10" />
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-x-12 gap-y-9 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:pb-28 lg:pt-14">
+        <Arch
+          onDark
+          photo={portrait ?? undefined}
+          label={portrait ? "صورة الشيخ عبد الرحمن النحوي" : undefined}
+          className="mx-auto w-[62%] max-w-[270px] lg:order-2 lg:w-full lg:max-w-[400px]"
+        />
+        <div className="text-center lg:text-start">
+          <p className="font-calligraphy text-[1.5rem] leading-[1.7] text-white/85 sm:text-[1.875rem]">
+            العلمُ يُحفظ بِالتوثيق، ويُنتفعُ به بالنشر
+          </p>
+          <h1 className="mt-3 font-bold leading-[1.3]">
+            <span className="block text-[1.5rem] text-white/85 sm:text-[2rem]">د. الشيخ</span>
+            <span className="block text-[clamp(2rem,11vw,2.5rem)] sm:text-[3.5rem] xl:text-[4.25rem]">
+              عبد الرحمن النحوي
             </span>
-            <p className="text-[14px] font-semibold">منصة علمية رقمية</p>
-            <span aria-hidden className="flex items-center">
-              <span className="h-1.5 w-1.5 rotate-45 bg-ink" />
-              <span className="h-px w-9 bg-ink" />
-            </span>
-          </div>
-          <h1 className="-mt-0.5 text-[30px] font-bold leading-[44px] text-ink min-[1180px]:text-[36px] min-[1180px]:leading-[52px]">
-            العلمُ يُحفظ بِالتوثيق،
-            <br />
-            ويُنتفعُ به بالنشر
           </h1>
-          <p className="mt-1.5 max-w-[340px] text-[16px] leading-[27px] text-body max-[1179px]:max-w-[34rem] min-[1180px]:text-[14px] min-[1180px]:leading-[22px]">
+          <p className="mx-auto mt-4 max-w-[36rem] text-[1.0625rem] leading-[1.95] text-white/80 sm:text-[1.1875rem] lg:mx-0">
             منصة تجمع المواد العلمية المتاحة للشيخ عبد الرحمن النحوي، وتنظمها لتيسير الوصول إليها مع
             العناية بالمصادر وحقوق النشر.
           </p>
@@ -38,32 +34,33 @@ export function HomeHero() {
             action="/library"
             method="get"
             role="search"
-            className="mt-4 flex h-12 w-full max-w-[34rem] items-center min-[1180px]:mt-3.5 min-[1180px]:h-9 min-[1180px]:max-w-[371px]"
+            className="mx-auto mt-7 flex h-16 max-w-[40rem] items-center rounded-full border border-white/30 bg-white/10 p-1.5 ps-6 focus-within:border-white lg:mx-0"
           >
             <label htmlFor="hero-search" className="sr-only">
               ابحث في جميع المواد العلمية
             </label>
-            <div className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-full border border-ink bg-white ps-4 pe-6">
-              <Search aria-hidden size={15} className="shrink-0 text-ink" />
-              <input
-                id="hero-search"
-                name="q"
-                type="search"
-                maxLength={100}
-                placeholder="ابحث في جميع المواد العلمية..."
-                className="min-w-0 flex-1 bg-transparent text-[16px] outline-none min-[1180px]:text-[11px] placeholder:text-[#6b6b6b]"
-              />
-            </div>
+            <input
+              id="hero-search"
+              name="q"
+              type="search"
+              maxLength={100}
+              placeholder="ابحث في جميع المواد العلمية..."
+              className="h-full min-w-0 flex-1 bg-transparent text-[17px] text-white outline-none placeholder:text-white/65"
+            />
             <button
               type="submit"
-              className="relative z-10 -ms-5 inline-flex h-full w-[96px] shrink-0 items-center justify-center gap-2 rounded-full bg-brand text-[15px] min-[1180px]:w-[82px] min-[1180px]:text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
+              aria-label="بحث"
+              className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-ink transition-opacity hover:opacity-85"
             >
-              <Search aria-hidden size={14} />
-              بحث
+              <Search aria-hidden size={22} />
             </button>
           </form>
+          <div className="mt-6 min-h-[34px]">
+            <Suspense fallback={null}>{stats}</Suspense>
+          </div>
         </div>
       </div>
+      <Wave className="-bottom-0.5 text-paper" />
     </section>
   );
 }

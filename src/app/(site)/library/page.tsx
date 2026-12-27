@@ -9,6 +9,7 @@ import { FullPosts, PoemList } from "@/components/FullPosts";
 import { ContentGrid } from "@/components/ContentGrid";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
+import { OtherSections } from "@/components/OtherSections";
 import { SeriesIndex } from "@/components/SeriesIndex";
 import { lessonCountLabel, typeHeading } from "@/lib/content/series";
 import { hasActiveFilters, parseListFilters, type RawSearchParams } from "@/lib/content/params";
@@ -50,7 +51,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default function LibraryPage({ searchParams }: Props) {
   return (
     <PageContainer>
-      <Suspense fallback={<LoadingState />}>
+      <Suspense
+        fallback={
+          <>
+            <PageHeader title="المكتبة العلمية" />
+            <LoadingState />
+          </>
+        }
+      >
         <LibraryBody searchParams={searchParams} />
       </Suspense>
     </PageContainer>
@@ -106,6 +114,7 @@ async function LibraryBody({ searchParams }: Props) {
           <ResultsView basePath="/library" filters={filters} result={result} />
         </section>
       </div>
+      <OtherSections current={filters.type} />
     </>
   );
 }
@@ -123,7 +132,7 @@ async function FullTextList({
   const items = await listPublishedWithTextCached(typeKey);
   const poems = typeKey === "poem";
   return (
-    <div className={poems ? "mx-auto max-w-[640px]" : undefined}>
+    <div className={poems ? "mx-auto max-w-[780px]" : undefined}>
       <PageHeader title={title} />
       {items.length === 0 ? (
         <EmptyState title={empty} />
@@ -132,6 +141,7 @@ async function FullTextList({
       ) : (
         <FullPosts items={items} />
       )}
+      <OtherSections current={typeKey} />
     </div>
   );
 }
@@ -183,15 +193,16 @@ async function SeriesOverview({
           type="search"
           maxLength={100}
           placeholder="مثال: مراقي السعود الدرس 12"
-          className="h-12 min-w-0 flex-1 rounded-lg border border-[#8c8c8c] bg-white px-4 text-[1rem] text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand"
+          className="h-12 min-w-0 flex-1 rounded-full border border-[#8c8c8c] bg-white px-5 text-[1rem] text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand"
         />
         <button
           type="submit"
-          className="h-12 rounded-lg bg-brand px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
+          className="h-12 rounded-full bg-brand px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
         >
           بحث
         </button>
       </form>
+      <OtherSections current={typeKey} />
     </>
   );
 }

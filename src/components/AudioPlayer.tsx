@@ -108,7 +108,7 @@ export function AudioPlayer({
     <div
       role="group"
       aria-label={label}
-      className="on-dark rounded-xl bg-brand p-4 text-white sm:p-5"
+      className="on-dark night rounded-3xl p-4 shadow-card text-white sm:p-6"
     >
       <audio
         ref={ref}

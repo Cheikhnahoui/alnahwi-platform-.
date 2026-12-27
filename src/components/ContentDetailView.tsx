@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ContentDetail, SeriesContext } from "@/lib/content/queries";
 import { displayDate, lessonCountLabel, typeHeading } from "@/lib/content/series";
+import { Pill } from "@/components/Pill";
 import { PageHeader } from "@/components/PageHeader";
 import { ContentGrid } from "@/components/ContentGrid";
 import { MediaPlayer } from "@/components/MediaPlayer";
@@ -39,7 +40,7 @@ export function ContentDetailView({
     .sort((a, b) => Number(b.src.isPrimary) - Number(a.src.isPrimary));
   const hasVideo = players.some((p) => p.player.type !== "audio");
   const chip =
-    "text-[15px] text-brand underline decoration-line underline-offset-[6px] transition-colors hover:decoration-brand";
+    "flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-[15px] font-medium text-ink transition-colors hover:border-ink";
   const step = "inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline";
   // The Sheikh's own name is on every page already, so only another speaker is named here.
   const speaker = item.speakerName?.includes("النحوي") ? null : item.speakerName;
@@ -70,9 +71,11 @@ export function ContentDetailView({
           ]}
         >
           {facts.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-soft">
+            <ul className="mt-5 flex flex-wrap gap-2">
               {facts.map((f) => (
-                <li key={f}>{f}</li>
+                <Pill key={f} onDark>
+                  {f}
+                </Pill>
               ))}
             </ul>
           )}
@@ -122,11 +125,7 @@ export function ContentDetailView({
 
         {thumb && !hasVideo && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={thumb}
-            alt=""
-            className="mt-6 aspect-video w-full rounded-md border border-border object-cover"
-          />
+          <img src={thumb} alt="" className="mt-6 aspect-video w-full rounded-3xl object-cover" />
         )}
 
         {item.summary && (
@@ -153,7 +152,7 @@ export function ContentDetailView({
             {item.categories.length > 0 && (
               <div>
                 <h2 className="mb-2 text-[15px] font-bold text-ink">التصنيفات</h2>
-                <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                <ul className="flex flex-wrap gap-2">
                   {item.categories.map((c) => (
                     <li key={c.slug}>
                       <Link
@@ -170,7 +169,7 @@ export function ContentDetailView({
             {tags.length > 0 && (
               <div>
                 <h2 className="mb-2 text-[15px] font-bold text-ink">الوسوم</h2>
-                <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                <ul className="flex flex-wrap gap-2">
                   {tags.map((t) => (
                     <li key={t.slug}>
                       <Link href={`/library?q=${encodeURIComponent(t.name)}`} className={chip}>
@@ -187,7 +186,10 @@ export function ContentDetailView({
 
       {item.related.length > 0 && (
         <section className="mt-12" aria-labelledby="h-related">
-          <h2 id="h-related" className="mb-4 text-[1.375rem] font-bold text-ink">
+          <h2
+            id="h-related"
+            className="mb-6 font-calligraphy text-[1.875rem] font-bold leading-[1.5] text-ink sm:text-[2.25rem]"
+          >
             مواد ذات صلة
           </h2>
           <ContentGrid items={item.related} />

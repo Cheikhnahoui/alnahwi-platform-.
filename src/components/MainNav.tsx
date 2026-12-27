@@ -33,20 +33,18 @@ export function MainNav({ items }: { items: readonly Item[] }) {
   };
 
   const linkClass = (href: string) =>
-    `relative flex items-center text-[12px] font-semibold transition-colors ${
-      isActive(href) ? "text-ink" : "text-soft hover:text-ink"
+    `rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors ${
+      isActive(href) ? "bg-white text-ink" : "text-white/80 hover:bg-white/10 hover:text-white"
     }`;
-  const underline =
-    "after:absolute after:inset-x-0 after:bottom-[10px] after:h-[2px] after:bg-ink after:content-['']";
 
   return (
     <div className="flex flex-1 items-center justify-center">
-      <nav aria-label="التنقل الرئيسي" className="hidden items-stretch gap-[30px] lg:flex">
+      <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-1 lg:flex">
         {items.map((i) => (
           <Link
             key={i.href}
             href={i.href}
-            className={`${linkClass(i.href)} h-[59px] ${isActive(i.href) ? underline : ""}`}
+            className={linkClass(i.href)}
             aria-current={isActive(i.href) ? "page" : undefined}
           >
             {i.label}
@@ -56,7 +54,7 @@ export function MainNav({ items }: { items: readonly Item[] }) {
 
       <button
         type="button"
-        className="ms-auto inline-flex h-11 w-11 items-center justify-center rounded-md border border-line lg:hidden"
+        className="ms-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 lg:hidden"
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
@@ -69,7 +67,7 @@ export function MainNav({ items }: { items: readonly Item[] }) {
         <nav
           id="mobile-nav"
           aria-label="التنقل الرئيسي"
-          className="absolute inset-x-0 top-full z-30 border-b border-line bg-white px-4 pb-4 pt-2 lg:hidden"
+          className="absolute inset-x-0 top-full z-30 border-b border-white/15 bg-ink px-4 pb-5 pt-2 lg:hidden"
         >
           <form action="/library" method="get" role="search" className="mb-1 flex gap-2 pt-2">
             <label htmlFor="menu-search" className="sr-only">
@@ -81,22 +79,22 @@ export function MainNav({ items }: { items: readonly Item[] }) {
               type="search"
               maxLength={100}
               placeholder="ابحث في الموقع..."
-              className="h-12 min-w-0 flex-1 rounded-lg border border-[#8c8c8c] bg-white px-4 text-[16px] text-ink outline-none focus:border-brand"
+              className="h-12 min-w-0 flex-1 rounded-full border border-white/30 bg-white/10 px-5 text-[16px] text-white outline-none placeholder:text-white/65 focus:border-white"
             />
             <button
               type="submit"
-              className="h-12 rounded-lg bg-brand px-5 text-[15px] font-semibold text-white"
+              className="h-12 rounded-full bg-white px-6 text-[15px] font-semibold text-ink"
             >
               بحث
             </button>
           </form>
-          <ul className="flex flex-col">
+          <ul className="flex flex-col divide-y divide-white/10">
             {items.map((i) => (
               <li key={i.href}>
                 <Link
                   href={i.href}
                   className={`block py-3 text-[17px] font-semibold ${
-                    isActive(i.href) ? "text-ink" : "text-soft"
+                    isActive(i.href) ? "text-white" : "text-white/75"
                   }`}
                   aria-current={isActive(i.href) ? "page" : undefined}
                 >

@@ -15,9 +15,9 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
   const ui = typeUi(item.typeKey);
   const Action = ACTION_ICON[ui.action];
   return (
-    <article className="relative flex w-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-colors focus-within:border-ink hover:border-ink">
+    <article className="relative flex w-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition-shadow focus-within:shadow-lift hover:shadow-lift">
       <div
-        className={`relative w-full overflow-hidden ${photo ? "aspect-video" : "aspect-[3.94/1]"}`}
+        className={`relative w-full overflow-hidden ${photo ? "aspect-video" : "aspect-[2.6/1]"}`}
       >
         {thumb ? (
           // External thumbnail hosts are not known in advance, so next/image is not used here.
@@ -32,18 +32,18 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
         ) : (
           <div
             aria-hidden
-            className="relative flex h-full w-full items-center justify-center bg-surface text-ink"
+            className="relative flex h-full w-full items-center night justify-center text-white"
           >
-            <span className="pattern-lattice absolute inset-0 opacity-20" />
-            <ui.Icon size={22} strokeWidth={1.3} className="relative opacity-80" />
+            <span className="pattern-lattice absolute inset-0 opacity-40" />
+            <ui.Icon size={34} strokeWidth={1.3} className="relative" />
           </div>
         )}
-        <span className="absolute start-2.5 top-2 rounded-md bg-ink px-2.5 py-0.5 text-[13px] font-semibold leading-6 lg:text-[11px] text-white lg:leading-5">
+        <span className="absolute start-3 top-3 rounded-full bg-white px-3 py-0.5 text-[13px] font-semibold leading-6 text-ink">
           {item.typeName}
         </span>
       </div>
-      <div className="flex flex-1 flex-col px-4 pb-3 pt-3 lg:px-3.5 lg:pb-2.5 lg:pt-1.5">
-        <h3 className="text-[16px] font-bold leading-[1.6] lg:line-clamp-2 lg:text-[12.5px] lg:leading-snug text-ink">
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+        <h3 className="text-[17px] font-bold leading-[1.65] text-ink">
           <Link
             href={`/library/${encodeURIComponent(item.slug)}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -52,7 +52,7 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
           </Link>
         </h3>
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-soft lg:text-[10.5px]">
+          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-soft">
             {date && (
               <li className="flex items-center gap-1">
                 <Calendar aria-hidden size={12} />
@@ -68,9 +68,9 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
           </ul>
           <span
             aria-hidden
-            className="flex h-9 w-9 shrink-0 lg:h-6 lg:w-6 items-center justify-center rounded-full border border-ink text-ink"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white"
           >
-            <Action className="size-4 lg:size-[11px]" />
+            <Action className="size-4" />
           </span>
         </div>
       </div>

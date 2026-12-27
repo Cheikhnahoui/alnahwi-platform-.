@@ -18,7 +18,7 @@ export function ContentGrid({
   // card has one.
   const photos = items.length > 0 && items.every((i) => safeHttpUrl(i.thumbnailUrl));
   return (
-    <ul className={`grid gap-[15px] ${COLUMNS[columns]}`}>
+    <ul className={`grid gap-4 sm:gap-6 ${COLUMNS[columns]}`}>
       {items.map((item) => (
         <li key={item.id} className="flex">
           <ContentCard item={item} photo={photos} />
