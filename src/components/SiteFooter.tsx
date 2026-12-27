@@ -54,23 +54,28 @@ export function SiteFooter({
               <BrandLogo className="h-14" />
             </span>
             <p className="leading-tight">
-              <span className="block text-[11px] text-white/85">الموقع الرسمي للدكتور الشيخ</span>
-              <span className="block text-[14px] font-bold">عبد الرحمن النحوي</span>
+              <span className="block text-[13px] text-white/85 lg:text-[11px]">
+                الموقع الرسمي للدكتور الشيخ
+              </span>
+              <span className="block text-[17px] font-bold lg:text-[14px]">عبد الرحمن النحوي</span>
             </p>
           </div>
         </div>
 
         <nav aria-label="روابط الموقع" className="justify-self-center">
-          <ul className="flex flex-wrap items-center justify-center gap-y-1 text-[11px]">
+          <ul className="flex flex-wrap items-center justify-center gap-y-1 text-[15px] lg:text-[11px]">
             {[
               ...FOOTER_LINKS,
               ...policies.map((p) => ({ href: POLICY_ROUTES[p.key], label: p.title })),
             ].map((l, i) => (
               <li
                 key={l.href}
-                className={`px-5 ${i > 0 ? "border-s border-white/30" : ""} leading-[14px]`}
+                className={`px-3 sm:px-5 ${i > 0 ? "border-s border-white/30" : ""} leading-[14px]`}
               >
-                <Link href={l.href} className="text-white/90 hover:text-white">
+                <Link
+                  href={l.href}
+                  className="-my-3 inline-block py-3 text-white/90 hover:text-white lg:my-0 lg:inline lg:py-0"
+                >
                   {l.label}
                 </Link>
               </li>
@@ -87,7 +92,7 @@ export function SiteFooter({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-6 w-6 items-center justify-center rounded-full border border-white/60 text-white hover:bg-white/10"
+                  className="flex h-11 w-11 items-center lg:h-6 lg:w-6 justify-center rounded-full border border-white/60 text-white hover:bg-white/10"
                 >
                   {s.icon}
                 </a>

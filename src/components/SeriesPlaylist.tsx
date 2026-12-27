@@ -87,12 +87,12 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
             </button>
           }
         >
-          <label className="mt-2 flex w-fit cursor-pointer items-center gap-2 text-[14px] text-white/85">
+          <label className="mt-1 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 text-[15px] text-white/85">
             <input
               type="checkbox"
               checked={continuous}
               onChange={(e) => setContinuous(e.target.checked)}
-              className="h-4 w-4 accent-[#d9bd86]"
+              className="h-5 w-5 accent-[#d9bd86]"
             />
             الانتقال إلى الدرس التالي تلقائيًا
           </label>

@@ -12,8 +12,12 @@ export function SiteHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="الصفحة الرئيسية">
           <BrandLogo className="h-[54px]" />
           <span className="leading-tight">
-            <span className="block text-[11px] text-[#3b4a4a]">الموقع الرسمي للدكتور الشيخ</span>
-            <span className="block text-[14px] font-bold text-ink">عبد الرحمن النحوي</span>
+            <span className="block text-[13px] text-[#3b4a4a] lg:text-[11px]">
+              الموقع الرسمي للدكتور الشيخ
+            </span>
+            <span className="block text-[17px] font-bold text-ink lg:text-[14px]">
+              عبد الرحمن النحوي
+            </span>
           </span>
         </Link>
 

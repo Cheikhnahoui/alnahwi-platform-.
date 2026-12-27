@@ -30,7 +30,7 @@ export function HomeHero() {
             <br />
             ويُنتفعُ به بالنشر
           </h1>
-          <p className="mt-1.5 max-w-[340px] text-[14px] leading-[22px] text-[#3b4a4a]">
+          <p className="mt-1.5 max-w-[340px] text-[16px] leading-[27px] text-[#3b4a4a] max-[1179px]:max-w-[34rem] min-[1180px]:text-[14px] min-[1180px]:leading-[22px]">
             منصة تجمع المواد العلمية المتاحة للشيخ عبد الرحمن النحوي، وتنظمها لتيسير الوصول إليها مع
             العناية بالمصادر وحقوق النشر.
           </p>
@@ -38,7 +38,7 @@ export function HomeHero() {
             action="/library"
             method="get"
             role="search"
-            className="mt-3.5 flex h-9 w-full max-w-[371px] items-center"
+            className="mt-4 flex h-12 w-full max-w-[34rem] items-center min-[1180px]:mt-3.5 min-[1180px]:h-9 min-[1180px]:max-w-[371px]"
           >
             <label htmlFor="hero-search" className="sr-only">
               ابحث في جميع المواد العلمية
@@ -51,12 +51,12 @@ export function HomeHero() {
                 type="search"
                 maxLength={100}
                 placeholder="ابحث في جميع المواد العلمية..."
-                className="min-w-0 flex-1 bg-transparent text-[11px] outline-none placeholder:text-[#8a8a85]"
+                className="min-w-0 flex-1 bg-transparent text-[16px] outline-none min-[1180px]:text-[11px] placeholder:text-[#8a8a85]"
               />
             </div>
             <button
               type="submit"
-              className="relative z-10 -ms-5 inline-flex h-full w-[82px] shrink-0 items-center justify-center gap-2 rounded-full bg-brand text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
+              className="relative z-10 -ms-5 inline-flex h-full w-[96px] shrink-0 items-center justify-center gap-2 rounded-full bg-brand text-[15px] min-[1180px]:w-[82px] min-[1180px]:text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
             >
               <Search aria-hidden size={14} />
               بحث

@@ -40,14 +40,14 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
           </div>
         )}
         <span
-          className="absolute start-2.5 top-2 rounded-md px-2.5 py-0.5 text-[11px] font-semibold leading-5 shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
+          className="absolute start-2.5 top-2 rounded-md px-2.5 py-0.5 text-[13px] font-semibold leading-6 lg:text-[11px] lg:leading-5 shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
           style={{ background: ui.badge.bg, color: ui.badge.fg }}
         >
           {item.typeName}
         </span>
       </div>
-      <div className="flex flex-1 flex-col px-3.5 pb-2.5 pt-1.5">
-        <h3 className="line-clamp-2 text-[12.5px] font-bold leading-snug text-ink">
+      <div className="flex flex-1 flex-col px-4 pb-3 pt-3 lg:px-3.5 lg:pb-2.5 lg:pt-1.5">
+        <h3 className="text-[16px] font-bold leading-[1.6] lg:line-clamp-2 lg:text-[12.5px] lg:leading-snug text-ink">
           <Link
             href={`/library/${encodeURIComponent(item.slug)}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -56,7 +56,7 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
           </Link>
         </h3>
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-[#6b6b66]">
+          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#6b6b66] lg:text-[10.5px]">
             {date && (
               <li className="flex items-center gap-1">
                 <Calendar aria-hidden size={12} />
@@ -72,9 +72,9 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
           </ul>
           <span
             aria-hidden
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eceae4] text-ink"
+            className="flex h-9 w-9 shrink-0 lg:h-6 lg:w-6 items-center justify-center rounded-full bg-[#eceae4] text-ink"
           >
-            <Action size={11} />
+            <Action className="size-4 lg:size-[11px]" />
           </span>
         </div>
       </div>

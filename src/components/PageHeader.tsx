@@ -22,13 +22,16 @@ export function PageHeader({
   return (
     <header className="mb-8">
       {crumbs && crumbs.length > 0 && (
-        <nav aria-label="مسار التنقل" className="mb-4 text-[14px] text-soft">
+        <nav aria-label="مسار التنقل" className="mb-4 text-[15px] text-soft lg:text-[14px]">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {crumbs.map((c, i) => (
               <li key={`${c.label}-${i}`} className="flex items-center gap-2">
                 {i > 0 && <span aria-hidden>‹</span>}
                 {c.href ? (
-                  <Link href={c.href} className="hover:text-ink hover:underline">
+                  <Link
+                    href={c.href}
+                    className="-my-2 inline-block py-2 hover:text-ink hover:underline"
+                  >
                     {c.label}
                   </Link>
                 ) : (

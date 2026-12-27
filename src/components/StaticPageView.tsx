@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { EmptyState } from "@/components/EmptyState";
 import { PageContainer } from "@/components/PageContainer";
 import { PageHeader } from "@/components/PageHeader";
+import { PageIndex } from "@/components/PageIndex";
 import { Prose } from "@/components/Prose";
 import { getPublishedPageCached } from "@/lib/content/public";
 import { parseBlocks } from "@/lib/content/blocks";
@@ -54,6 +55,7 @@ export async function StaticPageView({
       <article className="grid gap-x-16 lg:grid-cols-[minmax(0,1fr)_270px]">
         <div>
           <PageHeader title={page.title} />
+          <PageIndex items={sections.map((b) => ({ id: b.id, label: b.text }))} />
           <Prose blocks={blocks} />
         </div>
         <nav

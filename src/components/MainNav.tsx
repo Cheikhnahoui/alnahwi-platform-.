@@ -56,7 +56,7 @@ export function MainNav({ items }: { items: readonly Item[] }) {
 
       <button
         type="button"
-        className="ms-auto inline-flex h-10 w-10 items-center justify-center rounded-md border border-line lg:hidden"
+        className="ms-auto inline-flex h-11 w-11 items-center justify-center rounded-md border border-line lg:hidden"
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
@@ -71,12 +71,31 @@ export function MainNav({ items }: { items: readonly Item[] }) {
           aria-label="التنقل الرئيسي"
           className="absolute inset-x-0 top-full z-30 border-b border-line bg-[#f8f7f2] px-4 pb-4 pt-2 lg:hidden"
         >
+          <form action="/library" method="get" role="search" className="mb-1 flex gap-2 pt-2">
+            <label htmlFor="menu-search" className="sr-only">
+              ابحث في الموقع
+            </label>
+            <input
+              id="menu-search"
+              name="q"
+              type="search"
+              maxLength={100}
+              placeholder="ابحث في الموقع..."
+              className="h-12 min-w-0 flex-1 rounded-lg border border-[#d9d3c6] bg-white px-4 text-[16px] text-ink outline-none focus:border-brand"
+            />
+            <button
+              type="submit"
+              className="h-12 rounded-lg bg-brand px-5 text-[15px] font-semibold text-white"
+            >
+              بحث
+            </button>
+          </form>
           <ul className="flex flex-col">
             {items.map((i) => (
               <li key={i.href}>
                 <Link
                   href={i.href}
-                  className={`block py-3 text-[15px] font-semibold ${
+                  className={`block py-3 text-[17px] font-semibold ${
                     isActive(i.href) ? "text-ink" : "text-[#26413b]"
                   }`}
                   aria-current={isActive(i.href) ? "page" : undefined}

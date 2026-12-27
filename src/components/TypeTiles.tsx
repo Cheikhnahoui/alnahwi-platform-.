@@ -30,14 +30,16 @@ export function TypeTiles() {
               >
                 <ui.Icon size={19} strokeWidth={1.7} />
               </span>
-              <span className="mt-[7px] text-[13px] font-bold leading-tight text-ink">
+              <span className="mt-[7px] text-[16px] font-bold lg:text-[13px] leading-tight text-ink">
                 {t.title}
               </span>
-              <span className="mt-1 text-[10.5px] leading-tight text-[#7a7a75]">{t.subtitle}</span>
+              <span className="mt-1 text-[13px] leading-snug text-[#66665f] lg:text-[10.5px] lg:leading-tight lg:text-[#7a7a75]">
+                {t.subtitle}
+              </span>
               <ChevronLeft
                 aria-hidden
                 size={14}
-                className="absolute end-3 top-1/2 -translate-y-1/2 text-[#6b6b66]"
+                className="absolute end-3 top-6 lg:top-1/2 lg:-translate-y-1/2 text-[#6b6b66]"
               />
             </Link>
           </li>
