@@ -1,8 +1,9 @@
 import type { Player } from "@/lib/media";
+import { AudioPlayer } from "./AudioPlayer";
 
 /**
- * Plays one source inside the page. Server component: native <video>/<audio> and
- * iframes need no client JavaScript.
+ * Plays one source inside the page. Video and iframes use the browser's own controls;
+ * recordings use the site's audio player.
  */
 export function MediaPlayer({
   player,
@@ -42,10 +43,5 @@ export function MediaPlayer({
       </video>
     );
   }
-  return (
-    <audio controls preload="metadata" className="w-full">
-      <source src={player.src} />
-      متصفحك لا يدعم تشغيل الصوت.
-    </audio>
-  );
+  return <AudioPlayer src={player.src} label={title} />;
 }

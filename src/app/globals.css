@@ -7,6 +7,8 @@
 @import "@fontsource/ibm-plex-sans-arabic/latin-600.css";
 @import "@fontsource/aref-ruqaa/arabic-400.css";
 @import "@fontsource/aref-ruqaa/arabic-700.css";
+@import "@fontsource/amiri/arabic-400.css";
+@import "@fontsource/amiri/arabic-700.css";
 
 /*
  * Design tokens. White surfaces, near-black text, grey borders and one calm
@@ -30,6 +32,9 @@
   --footer: #153e38;
   --gold: #a07d3e;
   --line: #e8e3dd;
+  --surface: #fffdf8;
+  --body: #2b3a37;
+  --soft: #5f6b66;
 }
 
 @theme inline {
@@ -46,6 +51,10 @@
   --color-footer: var(--footer);
   --color-gold: var(--gold);
   --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-body: var(--body);
+  --color-soft: var(--soft);
+  --font-verse: "Amiri", "IBM Plex Sans Arabic", serif;
   --font-calligraphy: "Aref Ruqaa", "IBM Plex Sans Arabic", serif;
   --shadow-card: 0 1px 3px rgba(16, 67, 60, 0.06), 0 6px 16px rgba(16, 67, 60, 0.04);
   --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
@@ -76,6 +85,65 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus ring on dark panels (the audio player). */
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+/* Audio position slider. Fills from the right, following the reading direction. */
+.audio-seek {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+.audio-seek:disabled {
+  cursor: default;
+}
+.audio-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to left,
+    #d9bd86 var(--played),
+    rgb(255 255 255 / 0.25) var(--played)
+  );
+}
+.audio-seek::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to left,
+    #d9bd86 var(--played),
+    rgb(255 255 255 / 0.25) var(--played)
+  );
+}
+.audio-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.audio-seek::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Classical verse: both hemistichs fill equal columns, as in a printed diwan. */
+@media (min-width: 640px) {
+  .hemistich {
+    text-align: justify;
+    text-align-last: justify;
   }
 }
 

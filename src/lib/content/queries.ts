@@ -22,6 +22,7 @@ import * as s from "@/lib/db/schema";
 import type { AnyDb } from "@/lib/db/types";
 import { safeHttpUrl } from "@/lib/format";
 import { resolvePlayer, youtubeThumbnail } from "@/lib/media";
+import { excerpt } from "./blocks";
 import { lessonNumberIn, MIN_SERIES_LESSONS, SERIES_INFO } from "./series";
 import { normalizeArabic } from "@/lib/search/arabic";
 
@@ -103,6 +104,8 @@ export type ListParams = {
   /** Any of these type keys (used by the home page groups). */
   types?: string[];
   category?: string;
+  /** Leave out lessons that belong to a series (they are listed on the series page). */
+  standalone?: boolean;
   sort?: "newest" | "title";
   page?: number;
   pageSize?: number;
@@ -179,6 +182,10 @@ export async function listContent(
           ),
       ),
     );
+  }
+  if (p.standalone) {
+    const inSeries = await seriesLessonIds(db);
+    if (inSeries.length) where.push(notInArray(s.contentItems.id, inSeries));
   }
   const tsq = buildTsQuery(p.q);
   if (tsq) {
@@ -460,9 +467,10 @@ export async function listPublishedPageLinks(db: AnyDb): Promise<{ key: string; 
 
 export type HomeData = {
   totalPublished: number;
+  /** Latest items outside the lesson series, which have their own section. */
   latest: ContentListItem[];
   featured: ContentListItem[];
-  /** Latest lectures, lessons and audio. */
+  /** Latest lectures, lessons and audio outside the series. */
   lectures: ContentListItem[];
   /** Latest books, research papers and articles. */
   writings: ContentListItem[];
@@ -473,10 +481,11 @@ export type HomeData = {
 };
 
 export async function getHomeData(db: AnyDb): Promise<HomeData> {
-  const [latestRes, lecturesRes, writingsRes, featured, tree, types, participations, about] =
+  const [all, latestRes, lecturesRes, writingsRes, featured, tree, types, participations, about] =
     await Promise.all([
-      listContent(db, { pageSize: 6 }),
-      listContent(db, { types: ["lecture", "lesson", "audio"], pageSize: 3 }),
+      listContent(db, { pageSize: 1 }),
+      listContent(db, { standalone: true, pageSize: 6 }),
+      listContent(db, { types: ["lecture", "lesson", "audio"], standalone: true, pageSize: 4 }),
       listContent(db, { types: ["book", "research", "article"], pageSize: 3 }),
       db
         .select(listColumns)
@@ -491,9 +500,8 @@ export async function getHomeData(db: AnyDb): Promise<HomeData> {
       listPublishedParticipations(db, 4),
       getPublishedPage(db, "about"),
     ]);
-  const body = about?.body.trim() ?? "";
   return {
-    totalPublished: latestRes.total,
+    totalPublished: all.total,
     latest: latestRes.items,
     featured,
     lectures: lecturesRes.items,
@@ -501,7 +509,7 @@ export async function getHomeData(db: AnyDb): Promise<HomeData> {
     categories: tree.filter((c) => c.count > 0).slice(0, 8),
     types: types.map((t) => ({ ...t, count: Number(t.count) })),
     participations,
-    aboutExcerpt: body ? (body.length > 320 ? `${body.slice(0, 320).trimEnd()}…` : body) : null,
+    aboutExcerpt: excerpt(about?.body),
   };
 }
 
@@ -618,6 +626,10 @@ async function seriesGroups(db: AnyDb): Promise<SeriesGroup[]> {
     }));
 }
 
+async function seriesLessonIds(db: AnyDb): Promise<string[]> {
+  return (await seriesGroups(db)).flatMap((g) => g.lessons.map((l) => l.id));
+}
+
 function summarize(g: SeriesGroup): SeriesSummary {
   const info = SERIES_INFO[g.slug];
   const dates = g.lessons.flatMap((l) => (l.recordedAt ? [l.recordedAt.getTime()] : []));
@@ -721,7 +733,7 @@ export async function getSeriesContext(db: AnyDb, itemId: string): Promise<Serie
 
 /** Published items of one type that are not part of any series (e.g. a one-off recording). */
 export async function listStandalone(db: AnyDb, typeKey: string): Promise<ContentListItem[]> {
-  const inSeries = (await seriesGroups(db)).flatMap((g) => g.lessons.map((l) => l.id));
+  const inSeries = await seriesLessonIds(db);
   const where: SQL[] = [isPublic(), eq(s.contentTypes.key, typeKey)];
   if (inSeries.length) where.push(notInArray(s.contentItems.id, inSeries));
   const rows = await db

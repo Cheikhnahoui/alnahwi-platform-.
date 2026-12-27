@@ -75,6 +75,16 @@ describe("series queries", () => {
   });
   afterAll(async () => ctx.client.close());
 
+  it("leaves series lessons out of standalone lists and the home page", async () => {
+    const list = await q.listContent(ctx.db, { standalone: true });
+    expect(list.total).toBe(1);
+    expect(list.items[0].title).toBe("الكلمة الافتتاحية للمحظرة");
+    const home = await q.getHomeData(ctx.db);
+    expect(home.totalPublished).toBe(4);
+    expect(home.latest).toHaveLength(1);
+    expect(home.lectures).toHaveLength(1);
+  });
+
   it("groups tagged lessons into a series with editorial details", async () => {
     const list = await q.listSeries(ctx.db, "audio");
     expect(list).toHaveLength(1);

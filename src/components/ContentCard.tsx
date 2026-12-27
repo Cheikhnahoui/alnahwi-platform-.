@@ -7,7 +7,7 @@ import { typeUi } from "./content-type-ui";
 
 const ACTION_ICON = { play: Play, file: FileText, feather: Feather } as const;
 
-export function ContentCard({ item }: { item: ContentListItem }) {
+export function ContentCard({ item, photo = false }: { item: ContentListItem; photo?: boolean }) {
   // Recordings are dated by when they were given, never by the day they were added.
   const date = formatDateNumeric(displayDate(item));
   const duration = formatDurationWords(item.durationSeconds);
@@ -16,7 +16,9 @@ export function ContentCard({ item }: { item: ContentListItem }) {
   const Action = ACTION_ICON[ui.action];
   return (
     <article className="relative flex w-full flex-col overflow-hidden rounded-lg border border-line bg-[#faf9f5] shadow-card transition-colors focus-within:border-brand hover:border-brand/40">
-      <div className="relative aspect-[3.94/1] w-full overflow-hidden">
+      <div
+        className={`relative w-full overflow-hidden ${photo ? "aspect-video" : "aspect-[3.94/1]"}`}
+      >
         {thumb ? (
           // External thumbnail hosts are not known in advance, so next/image is not used here.
           // eslint-disable-next-line @next/next/no-img-element
