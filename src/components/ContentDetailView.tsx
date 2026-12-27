@@ -7,7 +7,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { ContentGrid } from "@/components/ContentGrid";
 import { MediaPlayer } from "@/components/MediaPlayer";
 import { Verse } from "@/components/Verse";
-import { LessonTranscript } from "@/components/LessonTranscript";
 import { resolvePlayer } from "@/lib/media";
 import {
   formatDate,
@@ -144,8 +143,6 @@ export function ContentDetailView({
             ))}
           </div>
         )}
-
-        <LessonTranscript text={item.transcript} reviewed={item.transcriptReviewed} />
 
         {(item.categories.length > 0 || tags.length > 0) && (
           <section className="mt-8 space-y-4">

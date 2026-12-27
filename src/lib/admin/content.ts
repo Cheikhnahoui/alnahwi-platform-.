@@ -177,11 +177,6 @@ const scalars = (d: ContentData) => ({
   copyrightNotice: d.copyrightNotice,
   permissionStatus: d.permissionStatus,
   reuseRestrictions: d.reuseRestrictions,
-  // Left out (undefined) when the caller did not edit the transcript, so it is never wiped.
-  ...(d.transcript !== undefined && {
-    transcript: d.transcript,
-    transcriptReviewed: d.transcript !== null && d.transcriptReviewed === true,
-  }),
 });
 
 /* ───────────── Create / update ───────────── */
@@ -558,8 +553,6 @@ export async function getContentPreview(db: AnyDb, id: string): Promise<ContentD
     typeKey: type?.key ?? "",
     typeName: type?.name ?? "",
     description: item.description,
-    transcript: item.transcript,
-    transcriptReviewed: item.transcriptReviewed,
     copyrightNotice: item.copyrightNotice,
     permissionStatus: item.permissionStatus,
     reuseRestrictions: item.reuseRestrictions,

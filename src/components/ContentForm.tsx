@@ -158,28 +158,6 @@ export function ContentForm({
               className={input}
             />
           </Field>
-          <Field
-            name="transcript"
-            error={errors.transcript}
-            label="نص الدرس"
-            hint="النص المكتوب لما في التسجيل. افصل الفقرات بسطر فارغ."
-          >
-            <textarea
-              {...aria("transcript")}
-              defaultValue={val("transcript")}
-              rows={14}
-              className={input}
-            />
-          </Field>
-          <input type="hidden" name="transcriptLoaded" value={val("transcriptLoaded")} />
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              name="transcriptReviewed"
-              defaultChecked={val("transcriptReviewed") === "on"}
-            />
-            <span>رُوجع نص الدرس على التسجيل (يُخفي تنبيه «نص مُستخرَج آليًّا»)</span>
-          </label>
         </section>
 
         <section className="space-y-4">
