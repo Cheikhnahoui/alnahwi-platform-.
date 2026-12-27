@@ -42,7 +42,7 @@ export function HeroPortrait({ src }: { src: string }) {
       <img
         src={src}
         alt="صورة الشيخ عبد الرحمن النحوي"
-        className="absolute bottom-0 left-0 h-full w-[68.83%] object-cover object-top grayscale max-[1179px]:[-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent)] max-[1179px]:[mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
+        className="absolute bottom-0 left-0 h-full w-[68.83%] object-cover object-top max-[1179px]:[-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent)] max-[1179px]:[mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
       />
       <NamePlate className="absolute left-[70.56%] top-[25.27%] h-[39.15%] w-[29.44%]" />
     </div>

@@ -27,7 +27,7 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
             alt=""
             loading="lazy"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover grayscale"
+            className="h-full w-full object-cover"
           />
         ) : (
           <div
