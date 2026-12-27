@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Wave } from "./Artwork";
 
 export type Crumb = { href?: string; label: string };
@@ -23,6 +24,13 @@ export function PageHeader({
   return (
     <header className="bleed on-dark relative isolate mb-10 pb-16 pt-8 text-white sm:mb-12 sm:pb-24 sm:pt-12">
       <div aria-hidden className="night absolute inset-x-0 bottom-1 top-0 -z-10" />
+      <Link
+        href="/"
+        className="mb-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-white px-5 text-[16px] font-bold text-ink transition-opacity hover:opacity-85"
+      >
+        <ArrowRight aria-hidden size={19} />
+        العودة إلى الرئيسية
+      </Link>
       {crumbs && crumbs.length > 0 && (
         <nav aria-label="مسار التنقل" className="mb-4 text-[15px] text-white/75">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
