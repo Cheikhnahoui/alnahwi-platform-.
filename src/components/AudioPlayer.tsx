@@ -136,17 +136,17 @@ export function AudioPlayer({
         className="audio-seek"
         style={{ "--played": `${duration ? (time / duration) * 100 : 0}%` } as React.CSSProperties}
       />
-      <div className="mt-1 flex justify-between text-[13px] tabular-nums text-white/75">
+      <div className="mt-1 flex items-center justify-between text-[13px] max-sm:h-9 tabular-nums text-white/75">
         <span className="ltr-isolate">{clock(time)}</span>
         <span className="ltr-isolate">{duration ? clock(duration) : "--:--"}</span>
       </div>
 
-      <div className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="relative mt-1 grid grid-cols-1 justify-items-center sm:grid-cols-[1fr_auto_1fr] sm:justify-items-stretch items-center gap-2">
         <button
           type="button"
           onClick={nextRate}
           aria-label={`سرعة التشغيل ${rate}`}
-          className="h-11 min-w-12 justify-self-start rounded-full px-2 text-[14px] font-semibold tabular-nums text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+          className="h-11 min-w-12 justify-self-start max-sm:absolute max-sm:-top-10 max-sm:left-1/2 max-sm:h-9 max-sm:min-w-16 max-sm:-translate-x-1/2 max-sm:bg-white/10 rounded-full px-2 text-[14px] font-semibold tabular-nums text-white/85 transition-colors hover:bg-white/10 hover:text-white"
         >
           <span className="ltr-isolate">{rate}×</span>
         </button>
@@ -160,7 +160,7 @@ export function AudioPlayer({
             className={side}
           >
             <RotateCcw aria-hidden size={30} strokeWidth={1.5} />
-            <span aria-hidden className="absolute text-[10px] font-semibold tabular-nums">
+            <span aria-hidden className="absolute text-[11px] font-semibold tabular-nums">
               {SKIP}
             </span>
           </button>
@@ -186,13 +186,13 @@ export function AudioPlayer({
             className={side}
           >
             <RotateCw aria-hidden size={30} strokeWidth={1.5} />
-            <span aria-hidden className="absolute text-[10px] font-semibold tabular-nums">
+            <span aria-hidden className="absolute text-[11px] font-semibold tabular-nums">
               {SKIP}
             </span>
           </button>
           {after}
         </div>
-        <span />
+        <span className="max-sm:hidden" />
       </div>
 
       {failed ? (

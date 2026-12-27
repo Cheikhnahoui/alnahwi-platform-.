@@ -9,7 +9,7 @@ function OpenItem({ slug }: { slug: string }) {
   return (
     <Link
       href={`/library/${encodeURIComponent(slug)}`}
-      className="font-semibold text-brand underline underline-offset-4"
+      className="inline-block py-2 font-semibold text-brand underline underline-offset-4"
     >
       فتح المادة
     </Link>
