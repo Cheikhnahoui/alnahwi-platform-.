@@ -5,12 +5,12 @@ import { LoadingState } from "@/components/LoadingState";
 import { PageContainer } from "@/components/PageContainer";
 import { EmptyState } from "@/components/EmptyState";
 import { ResultsView } from "@/components/ResultsView";
-import { FullPosts } from "@/components/FullPosts";
+import { FullPosts, PoemList } from "@/components/FullPosts";
 import { ContentGrid } from "@/components/ContentGrid";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SeriesGrid } from "@/components/SeriesCard";
-import { lessonCountLabel } from "@/lib/content/series";
+import { SeriesIndex } from "@/components/SeriesIndex";
+import { lessonCountLabel, typeHeading } from "@/lib/content/series";
 import { hasActiveFilters, parseListFilters, type RawSearchParams } from "@/lib/content/params";
 import {
   listActiveTypesCached,
@@ -39,7 +39,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     };
   }
   return {
-    title: "المكتبة العلمية",
+    title: f.type ? typeHeading(f.type, "المكتبة العلمية") : "المكتبة العلمية",
     description: "تصفّح المواد العلمية المنشورة بالبحث والتصنيف ونوع المادة.",
     alternates: { canonical: "/library" },
     // Search/filter/page variants are for visitors, not for search engines.
@@ -69,20 +69,42 @@ async function LibraryBody({ searchParams }: Props) {
     if (series.length) return <SeriesOverview typeKey={filters.type} series={series} />;
   }
 
-  const [types, categories, result] = await Promise.all([
+  // Browsing everything: each series is one entry, so its lessons do not fill the pages.
+  const browsing = !hasActiveFilters(filters);
+  const [types, categories, series, result] = await Promise.all([
     listActiveTypesCached(),
     listCategoryTreeCached(),
-    listContentPublic(filters),
+    browsing && filters.page === 1 ? listSeriesCached() : [],
+    listContentPublic({ ...filters, standalone: browsing }),
   ]);
+  const type = types.find((t) => t.key === filters.type);
+  // A short list of one type needs no search tools.
+  const short =
+    type && !filters.q && !filters.category && result.total > 0 && result.total <= result.pageSize;
   return (
     <>
       <PageHeader
-        title="المكتبة العلمية"
-        lead="جميع المواد المنشورة. ابحث بالعنوان أو الوصف أو الوسوم، أو صفِّ النتائج بالنوع والتصنيف."
+        title={type ? typeHeading(type.key, type.name) : "المكتبة العلمية"}
+        crumbs={
+          type
+            ? [{ href: "/library", label: "المكتبة" }, { label: typeHeading(type.key, type.name) }]
+            : undefined
+        }
       />
-      <div className="space-y-8">
-        <FilterPanel action="/library" filters={filters} types={types} categories={categories} />
-        <ResultsView basePath="/library" filters={filters} result={result} />
+      <div className="space-y-10">
+        {!short && (
+          <FilterPanel action="/library" filters={filters} types={types} categories={categories} />
+        )}
+        {series.length > 0 && (
+          <section>
+            <SectionHeading title="سلاسل الدروس" />
+            <SeriesIndex series={series} />
+          </section>
+        )}
+        <section>
+          {series.length > 0 && <SectionHeading title="مواد أخرى" />}
+          <ResultsView basePath="/library" filters={filters} result={result} />
+        </section>
       </div>
     </>
   );
@@ -99,11 +121,18 @@ async function FullTextList({
 }) {
   // Everything on one page: URL parameters (q, category, sort, page) are ignored on purpose.
   const items = await listPublishedWithTextCached(typeKey);
+  const poems = typeKey === "poem";
   return (
-    <>
+    <div className={poems ? "mx-auto max-w-[640px]" : undefined}>
       <PageHeader title={title} />
-      <div>{items.length === 0 ? <EmptyState title={empty} /> : <FullPosts items={items} />}</div>
-    </>
+      {items.length === 0 ? (
+        <EmptyState title={empty} />
+      ) : poems ? (
+        <PoemList items={items} />
+      ) : (
+        <FullPosts items={items} />
+      )}
+    </div>
   );
 }
 
@@ -120,16 +149,15 @@ async function SeriesOverview({
   return (
     <>
       <PageHeader
-        eyebrow="المكتبة العلمية"
-        title={typeName === "تسجيل صوتي" ? "الدروس الصوتية" : typeName}
-        lead={`دروس الشيخ مرتّبةً في سلاسل: كل متن وحده بدروسه على ترتيبها (${lessonCountLabel(lessons)})، ويمكن الاستماع إليها متتابعة.`}
-        crumbs={[{ href: "/library", label: "المكتبة" }, { label: typeName }]}
+        title={typeHeading(typeKey, typeName)}
+        lead={`${lessonCountLabel(lessons)} في شرح المتون، مرتّبة حسب ترتيب إلقائها.`}
+        crumbs={[{ href: "/library", label: "المكتبة" }, { label: typeHeading(typeKey, typeName) }]}
       />
       <section aria-labelledby="h-series">
         <h2 id="h-series" className="sr-only">
           السلاسل
         </h2>
-        <SeriesGrid series={series} />
+        <SeriesIndex series={series} />
       </section>
 
       {others.length > 0 && (
@@ -143,10 +171,10 @@ async function SeriesOverview({
         action="/library"
         method="get"
         role="search"
-        className="mt-14 flex flex-col gap-3 rounded-2xl border border-line bg-[#fffdf8] p-5 sm:flex-row sm:items-center"
+        className="mt-14 flex flex-wrap items-center gap-2.5"
       >
         <input type="hidden" name="type" value={typeKey} />
-        <label htmlFor="series-q" className="shrink-0 text-[15px] font-bold text-ink">
+        <label htmlFor="series-q" className="basis-full text-[1.0625rem] font-bold text-ink">
           ابحث في الدروس
         </label>
         <input
@@ -155,11 +183,11 @@ async function SeriesOverview({
           type="search"
           maxLength={100}
           placeholder="مثال: مراقي السعود الدرس 12"
-          className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-[15px] outline-none focus:border-brand"
+          className="h-12 min-w-0 flex-1 rounded-lg border border-[#d9d3c6] bg-white px-4 text-[1rem] text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand"
         />
         <button
           type="submit"
-          className="rounded-full bg-brand px-6 py-2.5 text-[14px] font-semibold text-white hover:opacity-90"
+          className="h-12 rounded-lg bg-brand px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
         >
           بحث
         </button>

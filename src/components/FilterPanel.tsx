@@ -3,8 +3,9 @@ import type { ListFilters } from "@/lib/content/params";
 import { hasActiveFilters } from "@/lib/content/params";
 import type { CategorySummary } from "@/lib/content/queries";
 
-const selectClass =
-  "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-[15px] outline-none transition-colors focus:border-brand";
+const field =
+  "h-12 rounded-lg border border-[#d9d3c6] bg-white px-4 text-[1rem] text-ink outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand";
+const select = `${field} min-w-0 flex-1 sm:flex-none`;
 
 /** GET form with search + filters + sort. `categories` omitted = no category filter. */
 export function FilterPanel({
@@ -27,79 +28,72 @@ export function FilterPanel({
       action={action}
       method="get"
       role="search"
-      className="space-y-4 rounded-2xl border border-line bg-[#fffdf8] p-5"
+      className="flex flex-wrap items-center gap-2.5"
     >
-      <div>
-        <label htmlFor="f-q" className="mb-1 block text-sm font-semibold">
-          كلمات البحث
-        </label>
-        <input
-          id="f-q"
-          name="q"
-          type="search"
-          defaultValue={filters.q}
-          maxLength={100}
-          placeholder="العنوان أو الوصف أو الوسوم"
-          className={selectClass}
-        />
-      </div>
-      <div className={`grid gap-4 sm:grid-cols-2 ${flat ? "lg:grid-cols-3" : ""}`}>
-        <div>
-          <label htmlFor="f-type" className="mb-1 block text-sm font-semibold">
-            نوع المادة
+      <label htmlFor="f-q" className="sr-only">
+        كلمات البحث
+      </label>
+      <input
+        id="f-q"
+        name="q"
+        type="search"
+        defaultValue={filters.q}
+        maxLength={100}
+        placeholder="ابحث بالعنوان أو الوصف أو الوسوم"
+        className={`${field} min-w-0 basis-full lg:flex-1 lg:basis-0`}
+      />
+      <label htmlFor="f-type" className="sr-only">
+        نوع المادة
+      </label>
+      <select id="f-type" name="type" defaultValue={filters.type} className={select}>
+        <option value="">كل الأنواع</option>
+        {types.map((t) => (
+          <option key={t.key} value={t.key}>
+            {t.name}
+          </option>
+        ))}
+      </select>
+      {flat && flat.length > 0 && (
+        <>
+          <label htmlFor="f-category" className="sr-only">
+            التصنيف
           </label>
-          <select id="f-type" name="type" defaultValue={filters.type} className={selectClass}>
-            <option value="">كل الأنواع</option>
-            {types.map((t) => (
-              <option key={t.key} value={t.key}>
-                {t.name}
+          <select
+            id="f-category"
+            name="category"
+            defaultValue={filters.category}
+            className={select}
+          >
+            <option value="">كل التصنيفات</option>
+            {flat.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.name}
               </option>
             ))}
           </select>
-        </div>
-        {flat && (
-          <div>
-            <label htmlFor="f-category" className="mb-1 block text-sm font-semibold">
-              التصنيف
-            </label>
-            <select
-              id="f-category"
-              name="category"
-              defaultValue={filters.category}
-              className={selectClass}
-            >
-              <option value="">كل التصنيفات</option>
-              {flat.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-        <div>
-          <label htmlFor="f-sort" className="mb-1 block text-sm font-semibold">
-            الترتيب
-          </label>
-          <select id="f-sort" name="sort" defaultValue={filters.sort} className={selectClass}>
-            <option value="newest">الأحدث أولًا</option>
-            <option value="title">حسب العنوان</option>
-          </select>
-        </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="submit"
-          className="rounded-full bg-brand px-6 py-2.5 text-[14px] font-semibold text-white hover:opacity-90"
+        </>
+      )}
+      <label htmlFor="f-sort" className="sr-only">
+        الترتيب
+      </label>
+      <select id="f-sort" name="sort" defaultValue={filters.sort} className={select}>
+        <option value="newest">الأحدث أولًا</option>
+        <option value="title">حسب العنوان</option>
+      </select>
+      <button
+        type="submit"
+        className="h-12 rounded-lg bg-brand px-7 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
+      >
+        بحث
+      </button>
+      {hasActiveFilters(filters) && (
+        <Link
+          href={action}
+          className="px-2 py-3 text-[15px] text-brand underline-offset-4 hover:underline"
         >
-          تطبيق
-        </button>
-        {hasActiveFilters(filters) && (
-          <Link href={action} className="text-[14px] text-brand underline-offset-4 hover:underline">
-            إزالة الفلاتر
-          </Link>
-        )}
-      </div>
+          إزالة الفلاتر
+        </Link>
+      )}
     </form>
   );
 }

@@ -1,4 +1,5 @@
 import type { ContentListItem } from "@/lib/content/queries";
+import { safeHttpUrl } from "@/lib/format";
 import { ContentCard } from "./ContentCard";
 
 const COLUMNS = {
@@ -13,11 +14,14 @@ export function ContentGrid({
   items: ContentListItem[];
   columns?: keyof typeof COLUMNS;
 }) {
+  // Coloured bands and photographs share a row, so photographs are only shown whole when every
+  // card has one.
+  const photos = items.length > 0 && items.every((i) => safeHttpUrl(i.thumbnailUrl));
   return (
     <ul className={`grid gap-[15px] ${COLUMNS[columns]}`}>
       {items.map((item) => (
         <li key={item.id} className="flex">
-          <ContentCard item={item} />
+          <ContentCard item={item} photo={photos} />
         </li>
       ))}
     </ul>

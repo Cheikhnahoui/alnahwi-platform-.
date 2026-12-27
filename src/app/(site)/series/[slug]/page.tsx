@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { LoadingState } from "@/components/LoadingState";
 import { PageContainer } from "@/components/PageContainer";
 import { PageHeader } from "@/components/PageHeader";
-import { seriesPeriod } from "@/components/SeriesCard";
+import { seriesPeriod } from "@/components/SeriesIndex";
 import { SeriesPlaylist } from "@/components/SeriesPlaylist";
 import { getSeriesCached } from "@/lib/content/public";
-import { lessonCountLabel } from "@/lib/content/series";
+import { lessonCountLabel, typeHeading } from "@/lib/content/series";
 import { formatDate, formatDurationWords, safeDecode } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,33 +48,29 @@ async function SeriesView({ params }: Props) {
   const { series, lessons } = found;
   const period = seriesPeriod(series);
   const duration = formatDurationWords(series.totalSeconds);
-  const facts = [lessonCountLabel(series.count), duration, period].filter(Boolean) as string[];
+  const facts = [series.subject, lessonCountLabel(series.count), duration, period].filter(
+    Boolean,
+  ) as string[];
 
   return (
     <PageContainer narrow>
       <PageHeader
         calligraphic
-        eyebrow={series.subject ?? series.typeName}
         title={series.name}
         lead={series.intro}
         crumbs={[
           { href: "/library", label: "المكتبة" },
-          { href: `/library?type=${series.typeKey}`, label: series.typeName },
+          {
+            href: `/library?type=${series.typeKey}`,
+            label: typeHeading(series.typeKey, series.typeName),
+          },
           { label: series.name },
         ]}
       >
-        <ul className="mt-5 flex flex-wrap gap-2 text-[13px]">
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-soft">
           {facts.map((f) => (
-            <li
-              key={f}
-              className="rounded-full border border-line bg-[#fffdf8] px-3 py-1 text-[#3b4a4a]"
-            >
-              {f}
-            </li>
+            <li key={f}>{f}</li>
           ))}
-          <li className="rounded-full border border-line bg-[#fffdf8] px-3 py-1 text-[#3b4a4a]">
-            الشيخ عبد الرحمن النحوي
-          </li>
         </ul>
       </PageHeader>
       <SeriesPlaylist

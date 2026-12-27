@@ -64,6 +64,21 @@ export function lessonCountLabel(n: number): string {
   return `${n} درسًا`;
 }
 
+/** Page and breadcrumb titles per content type; the stored type name is a singular card label. */
+const TYPE_HEADINGS: Record<string, string> = {
+  audio: "الدروس الصوتية",
+  lecture: "المحاضرات والدروس",
+  participation: "المشاركات العلمية",
+  article: "المقالات",
+  research: "الأبحاث",
+  book: "الكتب",
+  khawatir: "الخواطر",
+  poem: "قصائد الشيخ",
+};
+export function typeHeading(key: string, name: string): string {
+  return TYPE_HEADINGS[key] ?? name;
+}
+
 /**
  * Recordings are dated by when they were delivered. Their publication date on this site is only
  * the day they were added, so cards never show it for them.

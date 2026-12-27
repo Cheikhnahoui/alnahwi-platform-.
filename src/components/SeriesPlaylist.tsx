@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowLeft, Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { AudioPlayer } from "./AudioPlayer";
 
 export type PlaylistLesson = {
   id: string;
@@ -47,83 +48,62 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
   const prev = current === null ? null : step(current, -1);
   const next = current === null ? null : step(current, 1);
 
+  const skip =
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-35 disabled:hover:bg-transparent";
+
   return (
     <section aria-label="قائمة الدروس" className="relative">
-      <div className="sticky top-2 z-10 mb-6 rounded-2xl border border-line bg-[#fffdf8]/95 p-4 shadow-[0_6px_24px_rgba(16,67,60,0.08)] backdrop-blur sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[15px] font-bold text-ink" aria-live="polite">
-            {now ? (
-              <>
-                <span className="text-gold">يُستمع الآن: </span>الدرس {now.number}
-              </>
-            ) : (
-              "اختر درسًا للاستماع"
-            )}
-          </p>
-          <div className="flex items-center gap-2">
+      <div className="sticky top-2 z-10 mb-6">
+        <AudioPlayer
+          audioRef={audio}
+          label="مشغّل السلسلة"
+          heading={<p aria-live="polite">{now ? `الدرس ${now.number}` : "اختر درسًا للاستماع"}</p>}
+          onStart={() => first !== null && start(first)}
+          onPlayingChange={setPlaying}
+          onEnded={() => {
+            if (continuous && next !== null) start(next);
+          }}
+          before={
             <button
               type="button"
               onClick={() => prev !== null && start(prev)}
               disabled={prev === null}
               aria-label="الدرس السابق"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand disabled:opacity-35"
+              className={skip}
             >
               {/* RTL: "previous" points right */}
-              <SkipForward aria-hidden size={15} />
+              <SkipForward aria-hidden size={20} />
             </button>
-            <button
-              type="button"
-              onClick={() => (current === null ? first !== null && start(first) : start(current))}
-              disabled={first === null}
-              aria-label={playing ? "إيقاف مؤقت" : "تشغيل"}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white transition-opacity hover:opacity-90 disabled:opacity-40"
-            >
-              {playing ? <Pause aria-hidden size={18} /> : <Play aria-hidden size={18} />}
-            </button>
+          }
+          after={
             <button
               type="button"
               onClick={() => next !== null && start(next)}
               disabled={next === null}
               aria-label="الدرس التالي"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand disabled:opacity-35"
+              className={skip}
             >
-              <SkipBack aria-hidden size={15} />
+              <SkipBack aria-hidden size={20} />
             </button>
-          </div>
-        </div>
-        <audio
-          ref={audio}
-          controls
-          preload="none"
-          className={`mt-3 w-full ${now ? "" : "hidden"}`}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => {
-            setPlaying(false);
-            if (continuous && next !== null) start(next);
-          }}
+          }
         >
-          متصفحك لا يدعم تشغيل الصوت.
-        </audio>
-        <label className="mt-3 flex w-fit cursor-pointer items-center gap-2 text-[13px] text-[#4b5a56]">
-          <input
-            type="checkbox"
-            checked={continuous}
-            onChange={(e) => setContinuous(e.target.checked)}
-            className="h-4 w-4 accent-[var(--brand)]"
-          />
-          تشغيل متتابع (ينتقل إلى الدرس التالي تلقائيًا)
-        </label>
+          <label className="mt-2 flex w-fit cursor-pointer items-center gap-2 text-[14px] text-white/85">
+            <input
+              type="checkbox"
+              checked={continuous}
+              onChange={(e) => setContinuous(e.target.checked)}
+              className="h-4 w-4 accent-[#d9bd86]"
+            />
+            الانتقال إلى الدرس التالي تلقائيًا
+          </label>
+        </AudioPlayer>
       </div>
 
-      <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-[#fffdf8]">
+      <ol className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
         {lessons.map((l, i) => {
           const active = i === current;
           return (
-            <li
-              key={l.id}
-              className={`flex items-center gap-4 px-4 py-3 sm:px-5 ${active ? "bg-[#f3efe4]" : ""}`}
-            >
+            <li key={l.id} className="flex items-center gap-4 border-b border-line py-2.5">
               <button
                 type="button"
                 onClick={() => start(i)}
@@ -132,28 +112,24 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
                   active && playing ? `إيقاف الدرس ${l.number}` : `تشغيل الدرس ${l.number}`
                 }
                 aria-pressed={active && playing}
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-30 ${
-                  active
-                    ? "border-brand bg-brand text-white"
-                    : "border-line text-ink hover:border-brand"
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-30 ${
+                  active ? "bg-brand text-white" : "bg-[#efebe0] text-brand hover:bg-[#e5dfcf]"
                 }`}
               >
                 {active && playing ? (
-                  <Pause aria-hidden size={15} />
+                  <Pause aria-hidden size={16} fill="currentColor" />
                 ) : (
-                  <Play aria-hidden size={15} />
+                  <Play aria-hidden size={16} fill="currentColor" />
                 )}
               </button>
-              <div className="min-w-0 flex-1">
-                <p className="text-[15.5px] font-bold text-ink">الدرس {l.number}</p>
-                {l.date && <p className="text-[13px] text-[#5f6b66]">{l.date}</p>}
-              </div>
               <Link
                 href={`/library/${encodeURIComponent(l.slug)}`}
-                className="flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[13px] font-medium text-brand hover:bg-[#efeadf]"
+                className="group flex min-w-0 flex-1 items-baseline justify-between gap-3 py-2"
               >
-                صفحة الدرس
-                <ArrowLeft aria-hidden size={13} />
+                <span className="text-[1.0625rem] font-bold text-ink underline-offset-4 group-hover:underline">
+                  الدرس {l.number}
+                </span>
+                {l.date && <span className="text-[14px] text-soft">{l.date}</span>}
               </Link>
             </li>
           );

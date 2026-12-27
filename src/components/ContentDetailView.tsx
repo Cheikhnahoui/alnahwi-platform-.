@@ -1,17 +1,11 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Clock,
-  ListOrdered,
-  User,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ContentDetail, SeriesContext } from "@/lib/content/queries";
-import { displayDate } from "@/lib/content/series";
+import { displayDate, lessonCountLabel, typeHeading } from "@/lib/content/series";
 import { PageHeader } from "@/components/PageHeader";
 import { ContentGrid } from "@/components/ContentGrid";
 import { MediaPlayer } from "@/components/MediaPlayer";
+import { Verse } from "@/components/Verse";
 import { resolvePlayer } from "@/lib/media";
 import {
   formatDate,
@@ -44,7 +38,18 @@ export function ContentDetailView({
     .sort((a, b) => Number(b.src.isPrimary) - Number(a.src.isPrimary));
   const hasVideo = players.some((p) => p.player.type !== "audio");
   const chip =
-    "inline-block rounded-full border border-line bg-[#fffdf8] px-3 py-1 text-[13px] text-[#3b4a4a] transition-colors hover:border-brand hover:text-brand";
+    "text-[15px] text-brand underline decoration-line underline-offset-[6px] transition-colors hover:decoration-brand";
+  const step = "inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline";
+  // The Sheikh's own name is on every page already, so only another speaker is named here.
+  const speaker = item.speakerName?.includes("النحوي") ? null : item.speakerName;
+  const facts = [
+    speaker,
+    series && `${series.number} من ${lessonCountLabel(series.count)}`,
+    recorded ?? published,
+    duration,
+  ].filter(Boolean) as string[];
+  // The series is already named and linked above; its tag would only repeat it.
+  const tags = item.tags.filter((t) => t.name !== series?.name);
   const seriesHref = series ? `/series/${encodeURIComponent(series.slug)}` : null;
   const lessonHref = (slug: string) => `/library/${encodeURIComponent(slug)}`;
 
@@ -52,56 +57,28 @@ export function ContentDetailView({
     <>
       <article>
         <PageHeader
-          title={item.title}
-          eyebrow={item.typeName}
+          title={series ? `الدرس ${series.number}` : item.title}
+          kicker={series?.name}
           crumbs={[
             { href: "/library", label: "المكتبة" },
-            { href: `/library?type=${item.typeKey}`, label: item.typeName },
+            {
+              href: `/library?type=${item.typeKey}`,
+              label: typeHeading(item.typeKey, item.typeName),
+            },
             ...(series && seriesHref ? [{ href: seriesHref, label: series.name }] : []),
           ]}
         >
-          {series && seriesHref && (
-            <p className="mt-4 flex items-center gap-2 text-[14px] text-[#3b4a4a]">
-              <ListOrdered aria-hidden size={16} className="text-gold" />
-              الدرس {series.number} من {series.count} في سلسلة{" "}
-              <Link
-                href={seriesHref}
-                className="font-semibold text-brand underline-offset-4 hover:underline"
-              >
-                {series.name}
-              </Link>
-            </p>
+          {facts.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-soft">
+              {facts.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
           )}
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-[#5f6b66]">
-            {item.speakerName && (
-              <li className="flex items-center gap-1.5">
-                <User aria-hidden size={16} /> {item.speakerName}
-              </li>
-            )}
-            {published && (
-              <li className="flex items-center gap-1.5">
-                <Calendar aria-hidden size={16} /> تاريخ النشر: {published}
-              </li>
-            )}
-            {recorded && (
-              <li className="flex items-center gap-1.5">
-                <Calendar aria-hidden size={16} /> تاريخ الإلقاء: {recorded}
-              </li>
-            )}
-            {duration && (
-              <li className="flex items-center gap-1.5">
-                <Clock aria-hidden size={16} /> المدة:{" "}
-                <span className="ltr-isolate">{duration}</span>
-              </li>
-            )}
-          </ul>
         </PageHeader>
 
         {players.length > 0 && (
-          <section
-            className="-mt-4 space-y-4 rounded-2xl border border-line bg-[#fffdf8] p-4 sm:p-5"
-            aria-label="المشغّل"
-          >
+          <section className="space-y-4" aria-label="المشغّل">
             {players.map(({ src, player }) => (
               <figure key={src.id}>
                 <MediaPlayer player={player} title={item.title} poster={thumb} />
@@ -115,32 +92,26 @@ export function ContentDetailView({
           </section>
         )}
 
-        {series && (series.prev || series.next) && (
-          <nav aria-label="التنقل بين دروس السلسلة" className="mt-4 grid grid-cols-2 gap-3">
+        {series && seriesHref && (
+          <nav
+            aria-label="التنقل بين دروس السلسلة"
+            className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-[15px] font-semibold text-brand"
+          >
             {series.prev ? (
-              <Link
-                href={lessonHref(series.prev.slug)}
-                className="flex items-center gap-2 rounded-xl border border-line bg-[#fffdf8] px-4 py-3 text-[14px] text-ink transition-colors hover:border-brand"
-              >
-                <ArrowRight aria-hidden size={16} className="text-gold" />
-                <span>
-                  <span className="block text-[12px] text-[#5f6b66]">الدرس السابق</span>
-                  <span className="font-semibold">الدرس {series.prev.number}</span>
-                </span>
+              <Link href={lessonHref(series.prev.slug)} className={`${step} justify-self-start`}>
+                <ArrowRight aria-hidden size={17} />
+                الدرس {series.prev.number}
               </Link>
             ) : (
               <span />
             )}
+            <Link href={seriesHref} className={step}>
+              كل الدروس
+            </Link>
             {series.next ? (
-              <Link
-                href={lessonHref(series.next.slug)}
-                className="flex items-center justify-end gap-2 rounded-xl border border-line bg-[#fffdf8] px-4 py-3 text-end text-[14px] text-ink transition-colors hover:border-brand"
-              >
-                <span>
-                  <span className="block text-[12px] text-[#5f6b66]">الدرس التالي</span>
-                  <span className="font-semibold">الدرس {series.next.number}</span>
-                </span>
-                <ArrowLeft aria-hidden size={16} className="text-gold" />
+              <Link href={lessonHref(series.next.slug)} className={`${step} justify-self-end`}>
+                الدرس {series.next.number}
+                <ArrowLeft aria-hidden size={17} />
               </Link>
             ) : (
               <span />
@@ -158,23 +129,34 @@ export function ContentDetailView({
         )}
 
         {item.summary && (
-          <p className="mt-8 text-[1.125rem] font-medium leading-[1.9] text-ink">{item.summary}</p>
+          <p className="mt-8 text-[1.1875rem] font-medium leading-[1.9] text-ink">{item.summary}</p>
         )}
-        <div className="mt-6 max-w-[68ch] space-y-4 text-[1.0625rem] leading-[2] text-[#2b3a37]">
-          {toParagraphs(item.description).map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
+        {item.typeKey === "poem" && item.description ? (
+          <div className="mt-8">
+            <Verse text={item.description} />
+          </div>
+        ) : (
+          <div className="mt-6 max-w-[66ch] space-y-5 text-[1.125rem] leading-[2] text-body">
+            {toParagraphs(item.description).map((p, i) => (
+              <p key={i} className="whitespace-pre-line">
+                {p}
+              </p>
+            ))}
+          </div>
+        )}
 
-        {(item.categories.length > 0 || item.tags.length > 0) && (
+        {(item.categories.length > 0 || tags.length > 0) && (
           <section className="mt-8 space-y-4">
             {item.categories.length > 0 && (
               <div>
                 <h2 className="mb-2 text-[15px] font-bold text-ink">التصنيفات</h2>
-                <ul className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-x-5 gap-y-2">
                   {item.categories.map((c) => (
                     <li key={c.slug}>
-                      <Link href={`/library?category=${encodeURIComponent(c.slug)}`} className={chip}>
+                      <Link
+                        href={`/library?category=${encodeURIComponent(c.slug)}`}
+                        className={chip}
+                      >
                         {c.name}
                       </Link>
                     </li>
@@ -182,11 +164,11 @@ export function ContentDetailView({
                 </ul>
               </div>
             )}
-            {item.tags.length > 0 && (
+            {tags.length > 0 && (
               <div>
                 <h2 className="mb-2 text-[15px] font-bold text-ink">الوسوم</h2>
-                <ul className="flex flex-wrap gap-2">
-                  {item.tags.map((t) => (
+                <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                  {tags.map((t) => (
                     <li key={t.slug}>
                       <Link href={`/library?q=${encodeURIComponent(t.name)}`} className={chip}>
                         {t.name}
