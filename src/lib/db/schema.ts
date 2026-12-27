@@ -223,10 +223,6 @@ export const contentItems = pgTable(
     slug: text("slug").notNull().unique(),
     summary: text("summary"),
     description: text("description"),
-    /** Written text of the recording; paragraphs separated by blank lines. */
-    transcript: text("transcript"),
-    /** False while the transcript is raw machine output nobody has checked. */
-    transcriptReviewed: boolean("transcript_reviewed").notNull().default(false),
     contentTypeId: uuid("content_type_id")
       .notNull()
       .references(() => contentTypes.id, { onDelete: "restrict" }),

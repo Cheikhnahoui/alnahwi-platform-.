@@ -241,8 +241,6 @@ export async function listTypesInUse(db: AnyDb) {
 
 export type ContentDetail = ContentListItem & {
   description: string | null;
-  transcript: string | null;
-  transcriptReviewed: boolean;
   copyrightNotice: string | null;
   permissionStatus: string;
   reuseRestrictions: string | null;
@@ -265,8 +263,6 @@ export async function getContentBySlug(db: AnyDb, slug: string): Promise<Content
     .select({
       ...listColumns,
       description: s.contentItems.description,
-      transcript: s.contentItems.transcript,
-      transcriptReviewed: s.contentItems.transcriptReviewed,
       copyrightNotice: s.contentItems.copyrightNotice,
       permissionStatus: s.contentItems.permissionStatus,
       reuseRestrictions: s.contentItems.reuseRestrictions,
