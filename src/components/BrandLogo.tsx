@@ -14,7 +14,7 @@ export function BrandLogo({ className = "" }: { className?: string }) {
       width={400}
       height={376}
       decoding="async"
-      className={`w-auto ${className}`}
+      className={`w-auto grayscale ${className}`}
     />
   );
 }

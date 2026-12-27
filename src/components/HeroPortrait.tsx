@@ -29,14 +29,12 @@ export function findPortrait(): string | null {
 export function HeroPortrait({ src }: { src: string }) {
   return (
     <div className="relative mx-auto mt-6 aspect-[462/281] w-[calc(100%-2rem)] max-w-[462px] [container-type:inline-size] min-[1180px]:absolute min-[1180px]:bottom-0 min-[1180px]:start-[96px] min-[1180px]:mx-0 min-[1180px]:mt-0 min-[1180px]:w-[462px]">
-      {/* Arched gold frame (decorative) */}
+      {/* Solid arch behind the portrait (decorative): it sets the white robe off the white page */}
       <svg
         aria-hidden
-        className="absolute bottom-0 left-0 h-[95%] w-[61.26%] text-gold"
+        className="absolute bottom-0 left-0 h-[95%] w-[61.26%] text-ink"
         viewBox="0 0 283 267"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1"
+        fill="currentColor"
       >
         <path d="M1 267V101H24C60 92 110 60 141 0C172 60 222 92 259 101H282V267" />
       </svg>
@@ -44,7 +42,7 @@ export function HeroPortrait({ src }: { src: string }) {
       <img
         src={src}
         alt="صورة الشيخ عبد الرحمن النحوي"
-        className="absolute bottom-0 left-0 h-full w-[68.83%] object-cover object-top max-[1179px]:[-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent)] max-[1179px]:[mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
+        className="absolute bottom-0 left-0 h-full w-[68.83%] object-cover object-top grayscale max-[1179px]:[-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent)] max-[1179px]:[mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
       />
       <NamePlate className="absolute left-[70.56%] top-[25.27%] h-[39.15%] w-[29.44%]" />
     </div>

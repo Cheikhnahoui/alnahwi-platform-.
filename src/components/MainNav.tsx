@@ -34,10 +34,10 @@ export function MainNav({ items }: { items: readonly Item[] }) {
 
   const linkClass = (href: string) =>
     `relative flex items-center text-[12px] font-semibold transition-colors ${
-      isActive(href) ? "text-ink" : "text-[#26413b] hover:text-ink"
+      isActive(href) ? "text-ink" : "text-soft hover:text-ink"
     }`;
   const underline =
-    "after:absolute after:inset-x-0 after:bottom-[10px] after:h-[2px] after:bg-[#958168] after:content-['']";
+    "after:absolute after:inset-x-0 after:bottom-[10px] after:h-[2px] after:bg-ink after:content-['']";
 
   return (
     <div className="flex flex-1 items-center justify-center">
@@ -69,7 +69,7 @@ export function MainNav({ items }: { items: readonly Item[] }) {
         <nav
           id="mobile-nav"
           aria-label="التنقل الرئيسي"
-          className="absolute inset-x-0 top-full z-30 border-b border-line bg-[#f8f7f2] px-4 pb-4 pt-2 lg:hidden"
+          className="absolute inset-x-0 top-full z-30 border-b border-line bg-white px-4 pb-4 pt-2 lg:hidden"
         >
           <form action="/library" method="get" role="search" className="mb-1 flex gap-2 pt-2">
             <label htmlFor="menu-search" className="sr-only">
@@ -81,7 +81,7 @@ export function MainNav({ items }: { items: readonly Item[] }) {
               type="search"
               maxLength={100}
               placeholder="ابحث في الموقع..."
-              className="h-12 min-w-0 flex-1 rounded-lg border border-[#d9d3c6] bg-white px-4 text-[16px] text-ink outline-none focus:border-brand"
+              className="h-12 min-w-0 flex-1 rounded-lg border border-[#8c8c8c] bg-white px-4 text-[16px] text-ink outline-none focus:border-brand"
             />
             <button
               type="submit"
@@ -96,7 +96,7 @@ export function MainNav({ items }: { items: readonly Item[] }) {
                 <Link
                   href={i.href}
                   className={`block py-3 text-[17px] font-semibold ${
-                    isActive(i.href) ? "text-ink" : "text-[#26413b]"
+                    isActive(i.href) ? "text-ink" : "text-soft"
                   }`}
                   aria-current={isActive(i.href) ? "page" : undefined}
                 >

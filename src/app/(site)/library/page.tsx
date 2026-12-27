@@ -183,7 +183,7 @@ async function SeriesOverview({
           type="search"
           maxLength={100}
           placeholder="مثال: مراقي السعود الدرس 12"
-          className="h-12 min-w-0 flex-1 rounded-lg border border-[#d9d3c6] bg-white px-4 text-[1rem] text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand"
+          className="h-12 min-w-0 flex-1 rounded-lg border border-[#8c8c8c] bg-white px-4 text-[1rem] text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand"
         />
         <button
           type="submit"

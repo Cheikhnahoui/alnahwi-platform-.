@@ -7,12 +7,12 @@ import { NAV_ITEMS } from "./nav-items";
 
 export function SiteHeader() {
   return (
-    <header className="relative z-20 h-[59px] border-b border-line bg-[#f8f7f2] shadow-[0_1px_6px_rgba(16,67,60,0.05)]">
+    <header className="relative z-20 h-[59px] border-b border-line bg-white">
       <div className="mx-auto flex h-full max-w-[1280px] items-center gap-4 px-4 lg:px-[72px]">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="الصفحة الرئيسية">
           <BrandLogo className="h-[54px]" />
           <span className="leading-tight">
-            <span className="block text-[13px] text-[#3b4a4a] lg:text-[11px]">
+            <span className="block text-[13px] text-soft lg:text-[11px]">
               الموقع الرسمي للدكتور الشيخ
             </span>
             <span className="block text-[17px] font-bold text-ink lg:text-[14px]">
@@ -29,11 +29,7 @@ export function SiteHeader() {
               className="hidden flex-1 items-center justify-center gap-[30px] lg:flex"
             >
               {NAV_ITEMS.map((i) => (
-                <Link
-                  key={i.href}
-                  href={i.href}
-                  className="text-[12px] font-semibold text-[#26413b]"
-                >
+                <Link key={i.href} href={i.href} className="text-[12px] font-semibold text-soft">
                   {i.label}
                 </Link>
               ))}
@@ -47,7 +43,7 @@ export function SiteHeader() {
           action="/library"
           method="get"
           role="search"
-          className="hidden h-8 w-[180px] shrink-0 items-center rounded-full border border-[#e3dfd6] bg-[#fbfaf7] ps-4 pe-1 lg:flex"
+          className="hidden h-8 w-[180px] shrink-0 items-center rounded-full border border-line bg-white focus-within:border-ink ps-4 pe-1 lg:flex"
         >
           <label htmlFor="site-search" className="sr-only">
             ابحث في الموقع
@@ -58,7 +54,7 @@ export function SiteHeader() {
             type="search"
             maxLength={100}
             placeholder="ابحث في الموقع..."
-            className="min-w-0 flex-1 bg-transparent text-[11px] text-foreground outline-none placeholder:text-[#8a8a85]"
+            className="min-w-0 flex-1 bg-transparent text-[11px] text-foreground outline-none placeholder:text-[#6b6b6b]"
           />
           <button
             type="submit"

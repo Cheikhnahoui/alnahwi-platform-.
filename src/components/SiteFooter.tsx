@@ -49,8 +49,8 @@ export function SiteFooter({
       <div className="relative mx-auto grid min-h-[106px] max-w-[1104px] items-center gap-5 px-4 pb-5 pt-[17px] md:grid-cols-[1fr_auto_1fr]">
         <div className="justify-self-start">
           <div className="flex items-center gap-2.5">
-            {/* The logo has dark lettering, so on the dark green footer it sits on a light badge. */}
-            <span className="flex shrink-0 rounded-xl bg-[#f8f7f2] p-1">
+            {/* The logo has dark lettering, so on the black footer it sits on a light badge. */}
+            <span className="flex shrink-0 rounded-xl bg-white p-1">
               <BrandLogo className="h-14" />
             </span>
             <p className="leading-tight">

@@ -30,7 +30,7 @@ export function Pagination({
   const href = (p: number) => `${basePath}${filtersToQuery({ ...filters, page: p })}`;
   const base =
     "inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-[14px]";
-  const idle = `${base} border-line bg-[#fffdf8] text-ink hover:border-brand`;
+  const idle = `${base} border-line bg-white text-ink hover:border-brand`;
 
   return (
     <nav

@@ -11,11 +11,8 @@ export function SectionHeading({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-4 flex items-center justify-between gap-4">
-      <div className="flex items-center gap-[15px]">
-        <h2 className="text-[22px] font-bold lg:text-[20px] leading-tight text-ink">{title}</h2>
-        <span aria-hidden className="hidden h-px w-8 bg-gold/70 sm:block" />
-      </div>
+    <div className="mb-5 flex items-center justify-between gap-4 border-t-2 border-ink pt-4">
+      <h2 className="text-[22px] font-bold lg:text-[20px] leading-tight text-ink">{title}</h2>
       {href && (
         <Link
           href={href}

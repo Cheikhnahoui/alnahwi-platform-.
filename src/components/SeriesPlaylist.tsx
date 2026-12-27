@@ -92,7 +92,7 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
               type="checkbox"
               checked={continuous}
               onChange={(e) => setContinuous(e.target.checked)}
-              className="h-5 w-5 accent-[#d9bd86]"
+              className="h-5 w-5 accent-white"
             />
             الانتقال إلى الدرس التالي تلقائيًا
           </label>
@@ -113,7 +113,9 @@ export function SeriesPlaylist({ lessons }: { lessons: PlaylistLesson[] }) {
                 }
                 aria-pressed={active && playing}
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-30 ${
-                  active ? "bg-brand text-white" : "bg-[#efebe0] text-brand hover:bg-[#e5dfcf]"
+                  active
+                    ? "bg-brand text-white"
+                    : "border border-ink bg-white text-ink hover:bg-ink hover:text-white"
                 }`}
               >
                 {active && playing ? (

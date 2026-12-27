@@ -15,7 +15,7 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
   const ui = typeUi(item.typeKey);
   const Action = ACTION_ICON[ui.action];
   return (
-    <article className="relative flex w-full flex-col overflow-hidden rounded-lg border border-line bg-[#faf9f5] shadow-card transition-colors focus-within:border-brand hover:border-brand/40">
+    <article className="relative flex w-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-colors focus-within:border-ink hover:border-ink">
       <div
         className={`relative w-full overflow-hidden ${photo ? "aspect-video" : "aspect-[3.94/1]"}`}
       >
@@ -27,22 +27,18 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
             alt=""
             loading="lazy"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover grayscale"
           />
         ) : (
           <div
             aria-hidden
-            className="relative flex h-full w-full items-center justify-center"
-            style={{ background: ui.tile.bg, color: ui.tile.fg }}
+            className="relative flex h-full w-full items-center justify-center bg-surface text-ink"
           >
-            <span className="pattern-lattice absolute inset-0 opacity-[.09]" />
-            <ui.Icon size={22} strokeWidth={1.3} className="relative opacity-35" />
+            <span className="pattern-lattice absolute inset-0 opacity-20" />
+            <ui.Icon size={22} strokeWidth={1.3} className="relative opacity-80" />
           </div>
         )}
-        <span
-          className="absolute start-2.5 top-2 rounded-md px-2.5 py-0.5 text-[13px] font-semibold leading-6 lg:text-[11px] lg:leading-5 shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
-          style={{ background: ui.badge.bg, color: ui.badge.fg }}
-        >
+        <span className="absolute start-2.5 top-2 rounded-md bg-ink px-2.5 py-0.5 text-[13px] font-semibold leading-6 lg:text-[11px] text-white lg:leading-5">
           {item.typeName}
         </span>
       </div>
@@ -56,7 +52,7 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
           </Link>
         </h3>
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#6b6b66] lg:text-[10.5px]">
+          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-soft lg:text-[10.5px]">
             {date && (
               <li className="flex items-center gap-1">
                 <Calendar aria-hidden size={12} />
@@ -72,7 +68,7 @@ export function ContentCard({ item, photo = false }: { item: ContentListItem; ph
           </ul>
           <span
             aria-hidden
-            className="flex h-9 w-9 shrink-0 lg:h-6 lg:w-6 items-center justify-center rounded-full bg-[#eceae4] text-ink"
+            className="flex h-9 w-9 shrink-0 lg:h-6 lg:w-6 items-center justify-center rounded-full border border-ink text-ink"
           >
             <Action className="size-4 lg:size-[11px]" />
           </span>

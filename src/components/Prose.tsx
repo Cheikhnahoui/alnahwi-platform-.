@@ -35,7 +35,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
             <ol
               key={i}
               start={b.start}
-              className="my-5 list-decimal space-y-2 ps-7 marker:font-semibold marker:text-gold"
+              className="my-5 list-decimal space-y-2 ps-7 marker:font-semibold marker:text-ink"
             >
               {b.items.map((item, j) => (
                 <li key={j} className="ps-1">
@@ -47,7 +47,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
         }
         if (b.kind === "bullets") {
           return (
-            <ul key={i} className="my-5 list-disc space-y-2 ps-7 marker:text-gold">
+            <ul key={i} className="my-5 list-disc space-y-2 ps-7 marker:text-ink">
               {b.items.map((item, j) => (
                 <li key={j} className="ps-1">
                   <Entry item={item} />

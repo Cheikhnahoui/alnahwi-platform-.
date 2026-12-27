@@ -11,30 +11,27 @@
 @import "@fontsource/amiri/arabic-700.css";
 
 /*
- * Design tokens. White surfaces, near-black text, grey borders and one calm
- * accent used sparingly. The final accent/logo are provisional until the
- * official identity is approved.
+ * Design tokens. Black on white, with neutral greys only for hairlines and secondary text.
+ * Black is also the one accent. Colour is kept for meaning alone (errors, admin status labels).
  */
 :root {
   --background: #ffffff;
-  --foreground: #1a1a1a;
-  --muted: #f5f5f4;
-  --muted-foreground: #5c5c5c;
-  --border: #e2e2df;
-  --accent: #1f5f5b;
+  --foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #595959;
+  --border: #dedede;
+  --accent: #0a0a0a;
   --accent-foreground: #ffffff;
-  --focus: #1f5f5b;
+  --focus: #0a0a0a;
 
-  /* Home / public-site design tokens (taken from the approved reference design). */
-  --paper: #f9f8f4;
-  --ink: #0e4437;
-  --brand: #10433c;
-  --footer: #153e38;
-  --gold: #a07d3e;
-  --line: #e8e3dd;
-  --surface: #fffdf8;
-  --body: #2b3a37;
-  --soft: #5f6b66;
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --brand: #0a0a0a;
+  --footer: #0a0a0a;
+  --line: #dedede;
+  --surface: #f6f6f6;
+  --body: #262626;
+  --soft: #595959;
 }
 
 @theme inline {
@@ -49,14 +46,12 @@
   --color-ink: var(--ink);
   --color-brand: var(--brand);
   --color-footer: var(--footer);
-  --color-gold: var(--gold);
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-body: var(--body);
   --color-soft: var(--soft);
   --font-verse: "Amiri", "IBM Plex Sans Arabic", serif;
   --font-calligraphy: "Aref Ruqaa", "IBM Plex Sans Arabic", serif;
-  --shadow-card: 0 1px 3px rgba(16, 67, 60, 0.06), 0 6px 16px rgba(16, 67, 60, 0.04);
   --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
 }
 
@@ -108,20 +103,12 @@ body {
 .audio-seek::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(
-    to left,
-    #d9bd86 var(--played),
-    rgb(255 255 255 / 0.25) var(--played)
-  );
+  background: linear-gradient(to left, #fff var(--played), rgb(255 255 255 / 0.25) var(--played));
 }
 .audio-seek::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(
-    to left,
-    #d9bd86 var(--played),
-    rgb(255 255 255 / 0.25) var(--played)
-  );
+  background: linear-gradient(to left, #fff var(--played), rgb(255 255 255 / 0.25) var(--played));
 }
 .audio-seek::-webkit-slider-thumb {
   appearance: none;
@@ -153,30 +140,7 @@ body {
   direction: ltr;
 }
 
-/* Very light eight-point-star lattice, used once on the home hero. */
-.pattern-star {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%231f5f5b' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3C/svg%3E");
-  mask-image: linear-gradient(to right, #000 0%, transparent 80%);
-}
-
-/*
- * Home hero surface. The reference uses a blurred library photograph; until the
- * original image is supplied this is approximated with soft gradients (warm
- * beige at the start edge, cream in the middle, light wood at the end edge).
- */
-.hero-surface {
-  background:
-    linear-gradient(to left, rgba(205, 168, 128, 0.55) 0%, rgba(216, 187, 153, 0) 17%),
-    linear-gradient(
-      to right,
-      rgba(224, 211, 194, 0.95) 0%,
-      rgba(235, 227, 214, 0.7) 12%,
-      rgba(242, 237, 231, 0) 32%
-    ),
-    #f4f0ea;
-}
-
 /* Eight-point-star lattice, very light, used in the hero and the footer corners. */
 .pattern-lattice {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23a07d3e' stroke-width='1'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23808080' stroke-width='1'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/svg%3E");
 }
